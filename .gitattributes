@@ -1,2 +1,3 @@
 # Videos and Photoshop files are stored on S3, not in git.
 # See docs/DEPLOY.md and scripts/sync-assets.sh.
+*.sh text eol=lf
