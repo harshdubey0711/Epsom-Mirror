@@ -8,6 +8,7 @@ const staticPaths = [
   "/faq/",
   "/memberships/",
   "/blog/",
+  "/menu/",
   "/franchise/",
   "/refund-policy/",
   "/thankyou/",

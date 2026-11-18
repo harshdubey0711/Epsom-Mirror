@@ -4,9 +4,9 @@ import { faqItems, faqSchemaAnswers } from "@/content/faq";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "FAQ | Epsom Cryo Spa Mumbai",
+  title: "FAQ | Epsom Wellness & Longevity Mumbai",
   description:
-    "Frequently asked questions about cryotherapy, IV drip therapy, and wellness treatments at Epsom Cryo Spa.",
+    "Frequently asked questions about cryotherapy, IV drip therapy, and wellness treatments at Epsom Wellness & Longevity.",
   path: "/faq/",
 });
 

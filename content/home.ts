@@ -14,7 +14,7 @@ export const whyChooseUs = [
    
   },
   {
-    title: "Transparent Luxury Pricings",
+    title: "Transparent Pricings",
    
   },
   {
@@ -69,7 +69,7 @@ export const homeLocations: HomeLocation[] = [
     address: "Kamla Spaces, Shop No. 6, S.V. Road",
     image: "/assets/images/epsom-final-images/santacruz-banner-pc.webp",
     description:
-      "Discover advanced wellness, recovery and longevity therapies at Epsom Wellness.",
+      "Discover advanced wellness, recovery and longevity therapies at Epsom Wellness & Longevity.",
     href: "/santacruz/",
   },
   {
@@ -185,7 +185,7 @@ export const homeCategorySections: HomeCategorySection[] = [
       },
       {
         slug: "weight-loss-management",
-          name: "SlimShot Drip",
+          name: "Slim Shot Drip",
           description: "A specialised IV wellness therapy offered as part of Epsom's weight management range.",
         image: "/assets/images/epsom-final-images/slimshot-drip.webp",
       },
@@ -200,7 +200,7 @@ export const homeCategorySections: HomeCategorySection[] = [
       },
       {
         slug: "weight-loss-management",
-          name: "SlimShot Plus",
+          name: "Slim Shot Plus",
           description: "A more comprehensive option within Epsom's weight management IV range, designed around individual wellness goals.",
         image: "/assets/images/epsom-final-images/slim-shot-plus.webp",
       },
@@ -360,7 +360,7 @@ export const homeCategorySections: HomeCategorySection[] = [
 
 export const wellnessNote = {
   "title": "A Note on Your Wellness Journey",
-  description: "Wellness is personal, and no single therapy is right for everyone. Epsom Wellness & Longevity focuses on helping you make informed choices based on your individual goals, requirements, and suitability."
+  description: "Wellness is personal, and no single therapy is right for everyone. Epsom Wellness & Longevity & Longevity focuses on helping you make informed choices based on your individual goals, requirements, and suitability."
 }
 
 /** Default image for treatment stub pages */

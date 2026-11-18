@@ -2,8 +2,8 @@ import { BookButton } from "@/components/BookButton";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Memberships & Packages | Epsom Cryo Spa",
-  description: "Recovery, Biohack Elite, and Glow membership packages at Epsom Cryo Spa Mumbai.",
+  title: "Memberships & Packages | Epsom Wellness & Longevity",
+  description: "Recovery, Biohack Elite, and Glow membership packages at Epsom Wellness & Longevity Mumbai.",
   path: "/memberships/",
 });
 

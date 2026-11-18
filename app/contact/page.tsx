@@ -4,9 +4,9 @@ import { buildMetadata } from "@/lib/metadata";
 import Image from "next/image";
 
 export const metadata = buildMetadata({
-  title: "Contact Us | Epsom Cryo Spa Mumbai",
+  title: "Contact Us | Epsom Wellness & Longevity Mumbai",
   description:
-    "Contact Epsom Cryo Spa. Call, email, or send a message to book your wellness consultation in Mumbai.",
+    "Contact Epsom Wellness & Longevity. Call, email, or send a message to book your wellness consultation in Mumbai.",
   path: "/contact/",
 });
 

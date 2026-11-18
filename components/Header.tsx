@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { TreatmentLink } from "@/components/TreatmentLink";
 import { seoNav, whatsappChatUrl } from "@/lib/site";
 
 export function Header() {
@@ -90,7 +91,7 @@ export function Header() {
            <Link href="/" className="flex-shrink-0 flex items-center">
   <Image
     src="/assets/images/logo/logo-white.webp"
-    alt="Epsom Cryo Spa"
+    alt="Epsom Wellness & Longevity"
     width={280}
     height={100}
     className="h-16 md:h-20 w-auto object-contain"
@@ -159,6 +160,9 @@ export function Header() {
               <Link href="/blog/" className="nav-link-accent">
                 Blog
               </Link>
+              <Link href="/menu/" className="nav-link-accent">
+                Menu
+              </Link>
               <Link href="/franchise/" className="nav-link-accent">
                 Franchise
               </Link>
@@ -201,12 +205,13 @@ export function Header() {
                   <ul className="mt-3 space-y-2 text-xs text-neutral-600">
                    {cat.treatments.map((t) => (
   <li key={`${cat.slug}-${t.name}`}>
-    <Link
-      href={`/${t.slug}/?from=${cat.slug}`}
+    <TreatmentLink
+      treatmentSlug={t.slug}
+      categorySlug={cat.slug}
       onClick={() => setMegaOpen(false)}
     >
       {t.name}
-    </Link>
+    </TreatmentLink>
   </li>
 ))}
                     <li>
@@ -270,13 +275,14 @@ export function Header() {
                   <ul className="mt-2 space-y-1.5 text-xs text-neutral-600">
                     {cat.treatments.slice(0, 5).map((t) => (
                       <li key={t.slug}>
-                        <Link
-                          href={`/${t.slug}/`}
+                        <TreatmentLink
+                          treatmentSlug={t.slug}
+                          categorySlug={cat.slug}
                           className="hover:text-black"
                           onClick={() => setMobileOpen(false)}
                         >
                           {t.name}
-                        </Link>
+                        </TreatmentLink>
                       </li>
                     ))}
                     <li>
@@ -323,6 +329,9 @@ export function Header() {
           </Link>
           <Link href="/blog/" className="text-black hover:text-epsom-deep py-2" onClick={() => setMobileOpen(false)}>
             Blog
+          </Link>
+          <Link href="/menu/" className="text-black hover:text-epsom-deep py-2" onClick={() => setMobileOpen(false)}>
+            Menu
           </Link>
           <Link
             href="/franchise/"

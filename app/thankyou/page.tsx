@@ -2,8 +2,8 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Thank You | Epsom Cryo Spa",
-  description: "Your message has been received by Epsom Cryo Spa.",
+  title: "Thank You | Epsom Wellness & Longevity",
+  description: "Your message has been received by Epsom Wellness & Longevity.",
   path: "/thankyou/",
 });
 

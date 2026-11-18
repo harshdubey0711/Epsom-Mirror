@@ -8,7 +8,7 @@ import Link from "next/link";
 export const metadata = buildMetadata({
   title: aboutData.metadata.title,
   description: aboutData.metadata.description,
-  path: aboutData.metadata.path,
+  path: aboutData.metadata.path, 
 });
 
 export default function AboutPage() {

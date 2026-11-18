@@ -2,8 +2,8 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Blog | Epsom Cryo Spa",
-  description: "Wellness insights, recovery tips, and biohacking articles from Epsom Cryo Spa.",
+  title: "Blog | Epsom Wellness & Longevity",
+  description: "Wellness insights, recovery tips, and biohacking articles from Epsom Wellness & Longevity.",
   path: "/blog/",
 });
 

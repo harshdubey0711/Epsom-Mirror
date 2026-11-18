@@ -1,0 +1,1116 @@
+[
+  {
+    "id": "luxury-spa",
+    "t": "Luxury Spa",
+    "i": "European body therapies rooted in centuries-old traditions of hydrotherapy and herbal medicine, restoring balance to body and mind.",
+    "g": [
+      {
+        "h": "The Epsom Spa Suite",
+        "x": [
+          [
+            "Dynamic Body Work",
+            "Refresh / Relax / Balance. Movement, stretching and deep techniques inspired by Thai massage, Rolfing and osteopathy to enhance mobility, release tension and restore balance.",
+            "60 · 90 · 120 min"
+          ],
+          [
+            "Relaxation Massage",
+            "An aromatic bespoke aromatherapy massage using light to moderate pressure and a blend of essential oils to melt away tension.",
+            "60 · 90 min"
+          ],
+          [
+            "Bespoke",
+            "Discovery / Balance / Soothe / Recharge. Your choice of Swedish, Deep Tissue or a fusion of both, tailored to your body.",
+            "60 · 90 · 120 min"
+          ],
+          [
+            "Deep Tissue",
+            "Detox / Energize / Vitality / Enhance. Focused pressure and slow strokes on specific areas to release chronic tension, aches and restricted mobility.",
+            "60 · 90 · 120 min"
+          ]
+        ]
+      },
+      {
+        "h": "Reset Ritual",
+        "x": [
+          [
+            "Expecting by Biologique Recherche",
+            "Nourish / Soothe / Relax. For the 2nd and 3rd trimester, by certified prenatal therapists, with a restorative foot massage and foot polish, an organic unscented shea butter balm and a take-home concreta.",
+            "60 · 90 · 120 min"
+          ],
+          [
+            "Brazilian Lymphatic Massage – High Definition Sculpt",
+            "Our exclusive MOVA signature treatment: slimming and firming, stimulates metabolism, treats cellulite and reduces inches by eliminating toxins and water weight.",
+            "60 · 90 min"
+          ],
+          [
+            "Body Balancer",
+            "A richly indulgent and deeply reviving back, neck and scalp treatment to restore serenity to body, mind and skin.",
+            "60 · 90 min"
+          ]
+        ]
+      },
+      {
+        "h": "Couple Rituals",
+        "x": [
+          [
+            "Reflexology",
+            "Ground / Reset / Balance / Renew. An ancient Eastern technique stimulating energy points on the feet, hands and ears.",
+            "60 · 90 · 120 min"
+          ],
+          [
+            "Together",
+            "Align / Harmony / Balance / Nourish. Highly personalised massage treatments for two in our Urban Suite.",
+            "60 · 90 · 120 min"
+          ],
+          [
+            "The Primrose Suite Retreat",
+            "A customisable private retreat for two with a personalised massage and amenities to enjoy privately afterwards.",
+            "90 min"
+          ]
+        ]
+      },
+      {
+        "h": "CBD Ritual",
+        "x": [
+          [
+            "Sleep + Restore",
+            "Nourish / Balance / Replenish / Holistic. A stress and sleep intervention with a custom CBD-infused essential oil blend. Take-home CBD Vitality Elixir included.",
+            "60 · 90 min"
+          ],
+          [
+            "CBD Relief Massage",
+            "Organic CBD and coconut oil massage with a cayenne, clove, ginger and arnica relief balm for sore back, joints, hands and feet.",
+            "60 · 90 min"
+          ],
+          [
+            "Traveler",
+            "Detox / Recharge / Repair / Reset. Dry brushing, energising CBD full-body massage, scalp massage, cooling eye gel mask and a detoxifying tonic.",
+            "90 · 120 min"
+          ],
+          [
+            "Cryo Energizing Body Treatment",
+            "Our signature cryotherapy treatment with stretches and deep massage to target aches and pains, increase circulation and relieve muscle tension.",
+            "90 min"
+          ]
+        ]
+      },
+      {
+        "h": "Radiance Ritual",
+        "x": [
+          [
+            "Nourished Glow",
+            "A body exfoliation with deeply nourishing oil application and a personalised back massage.",
+            "60 min"
+          ],
+          [
+            "Bormio Thermal Mud",
+            "A warming, mineral-rich mud wrap that detoxifies, relieves muscle tension and joint stiffness, and boosts circulation and metabolism.",
+            "90 min"
+          ],
+          [
+            "Tranquillity Body Scrub Ritual",
+            "CBD oil, sweet orange essential oil and amaranth oil with natural exfoliants for a deep full-body exfoliation that soothes and nourishes.",
+            "90 min"
+          ]
+        ]
+      },
+      {
+        "h": "The Epsom Men Body Suite",
+        "x": [
+          [
+            "The Men’s Massage",
+            "The ultimate male escape: heated stone full-body massage, facial massage and soothing scalp massage.",
+            "60 min"
+          ],
+          [
+            "Muscle Recovery Massage",
+            "Deep movements and stretching on areas of concern to relieve deep-seated tension and sports-related stress.",
+            "60 min"
+          ],
+          [
+            "Stress Relief Massage",
+            "A traditional massage with moderate to firm pressure to revive tired, fatigued muscles.",
+            "60 min"
+          ],
+          [
+            "Power Hour",
+            "Intensely invigorating, clarifying and smoothing treatment that reawakens you.",
+            "60 min"
+          ],
+          [
+            "Relaxation Massage",
+            "Aromatic bespoke aromatherapy massage to melt away tension.",
+            "60 min"
+          ],
+          [
+            "Traveler Rejuvenation",
+            "A gentle remedy for jet lag: aromatherapy massage followed by a personalised facial.",
+            "60 min"
+          ]
+        ]
+      },
+      {
+        "h": "Epsom Ritual",
+        "x": [
+          [
+            "Epsom Salt Stone Massage",
+            "Warm Himalayan stones with moderate to deep pressure to soothe tired, aching muscles.",
+            ""
+          ],
+          [
+            "Thermo Therapy",
+            "Heat to relieve pain, improve circulation and relax muscles, reducing stiffness and tension.",
+            "60 · 90 min"
+          ],
+          [
+            "Himalayan Salt Stone Massage",
+            "A therapeutic, rejuvenating massage with warm Himalayan stones and moderate to deep pressure.",
+            "90 min"
+          ]
+        ]
+      },
+      {
+        "h": "Wellness Add-Ons",
+        "x": [
+          [
+            "Foot Relief Feet",
+            "Reflexology-inspired energising massage that boosts circulation and leaves legs and feet feeling weightless.",
+            "30 min"
+          ],
+          [
+            "Body Scrub",
+            "Express scrub-peel combining mechanical and enzyme exfoliation for illuminated, incredibly soft skin.",
+            "30 min"
+          ],
+          [
+            "Epsom Skin Light LED Therapy Face",
+            "Red LED light to relax and repair skin and rebalance its metabolism.",
+            "15 min"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cryo",
+    "t": "BioHack",
+    "i": "Advanced recovery, longevity and wellness therapies for energy, immunity, glow and performance.",
+    "g": [
+      {
+        "h": "Biohack",
+        "x": [
+          [
+            "Oxygen Chamber",
+            "Enhances oxygen absorption, boosts energy and improves mental clarity.",
+            ""
+          ],
+          [
+            "Infrared Light Therapy",
+            "Reduces inflammation, relieves muscle tension and improves circulation.",
+            "30 min"
+          ],
+          [
+            "Compression Therapy",
+            "Accelerates recovery, reduces swelling and improves blood flow.",
+            "15 min"
+          ],
+          [
+            "Spot Cryotherapy",
+            "Targets pain, reduces inflammation and speeds localised healing.",
+            ""
+          ]
+        ]
+      },
+      {
+        "h": "IV Drips",
+        "x": [
+          [
+            "Longevity Pro Drip",
+            "Boosts vitality, enhances energy and strengthens immunity.",
+            ""
+          ],
+          [
+            "Beauty Drip (Glow Booster)",
+            "Brightens complexion, reduces dullness and enhances radiance.",
+            ""
+          ],
+          [
+            "Eternal Youth Drip (Triple Glutathione)",
+            "Improves elasticity, smoothens fine lines and supports cellular renewal.",
+            ""
+          ],
+          [
+            "SlimShot Drip",
+            "Enhances metabolism, boosts fat burning and supports lean muscle.",
+            ""
+          ],
+          [
+            "SlimShot Plus",
+            "Combines fat loss, detox support and skin clarity.",
+            ""
+          ],
+          [
+            "Supercharge Drip",
+            "Boosts stamina, reduces fatigue and improves recovery.",
+            ""
+          ],
+          [
+            "Supercharge Plus",
+            "Enhances endurance, supports energy and improves skin glow.",
+            ""
+          ],
+          [
+            "Afterparty Aid",
+            "Relieves dehydration, reduces nausea and restores balance.",
+            ""
+          ],
+          [
+            "ImmunoMax Drip",
+            "Strengthens immunity, speeds recovery and restores energy.",
+            ""
+          ],
+          [
+            "Hair Vitality Drip",
+            "Reduces hair fall, nourishes the scalp and strengthens roots.",
+            ""
+          ],
+          [
+            "Hair Vitality Pro",
+            "Improves scalp circulation, enhances thickness and reduces breakage.",
+            ""
+          ]
+        ]
+      },
+      {
+        "h": "Shots",
+        "x": [
+          [
+            "Glutathione Shot",
+            "The ‘master antioxidant’ brightens skin, supports detox and boosts immunity.",
+            ""
+          ],
+          [
+            "L-Carnitine Shot",
+            "Enhances fat metabolism, boosts stamina and improves recovery.",
+            ""
+          ],
+          [
+            "Personalised Shots",
+            "Tailored vitamins, minerals and nutrients for immunity, energy, skin glow and stress relief.",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aesthetics",
+    "t": "Aesthetics",
+    "i": "Advanced skin, hair and body aesthetics delivered by experienced practitioners.",
+    "g": [
+      {
+        "h": "Facials",
+        "x": [
+          [
+            "RF Skin Tightening Facial",
+            "Korean radiofrequency technology with a soft gel peel, 30 mins of RF energy delivery and a mask.",
+            "45 min"
+          ],
+          [
+            "Korean Skin Tightening Facial",
+            "Skin cleanse, Kyung-Rak massage and RF skin tightening, finished with a tightening mask.",
+            "45 min"
+          ],
+          [
+            "Vampire Facial",
+            "PRP regenerative medi-facial using your own platelets to smoothen skin and reverse signs of ageing.",
+            ""
+          ],
+          [
+            "Kyung Rak Facial Massage",
+            "Increases the flow of energy (Qi), enhancing collagen production and detoxification.",
+            ""
+          ],
+          [
+            "Acne Clean-Up",
+            "Our most popular clean-up, done by our doctor: removes blackheads, whiteheads and active acne, followed by a peel.",
+            ""
+          ],
+          [
+            "Express Clean-Up",
+            "Deep washing, mild exfoliation, steam and extraction, a moisturising mask and moisturisation.",
+            ""
+          ],
+          [
+            "Oxy Infusion Facial",
+            "Hydration and oxygen permeate deeply, energising, plumping and illuminating skin.",
+            ""
+          ],
+          [
+            "Korean Lymphatic Drainage Massage",
+            "Helps flush out toxins and relieves fluid retention.",
+            "30 min"
+          ],
+          [
+            "Obagi Brightening Facial",
+            "Multi-step facial formulated by Zein & Suzan Obagi that cleanses, exfoliates, hydrates and rejuvenates.",
+            ""
+          ],
+          [
+            "Hydra Facial",
+            "Water-jet exfoliation and suction, vitamin serum infusion with an ultrasound probe, massage and mask.",
+            ""
+          ],
+          [
+            "Ultra Hydra Facial",
+            "Deep-cleansing hydrating facial with water exfoliation, vitamin serum, relaxing massage and soothing mask.",
+            ""
+          ],
+          [
+            "Exosome Anti-Ageing Facial",
+            "Growth factor-rich exosomes rejuvenate at a cellular level, decreasing wrinkles and boosting moisture.",
+            ""
+          ],
+          [
+            "Mesotherapy",
+            "Micro-infusion of vitamins, minerals and peptides into the scalp to nourish, increase hair density and decrease hair loss.",
+            ""
+          ],
+          [
+            "Red Carpet Facial",
+            "Tightens, hydrates and brightens instantly with no downtime: exfoliation, extraction, hydration and antioxidant infusion.",
+            ""
+          ]
+        ]
+      },
+      {
+        "h": "Peels",
+        "x": [
+          [
+            "Glow Peel",
+            "Mild yet effective peel that evens skin tone, exfoliates, promotes collagen and lessens pigmentation.",
+            ""
+          ],
+          [
+            "Salicylic Peel",
+            "Targets oily skin, blackheads and acne, lowers inflammation and fades acne scars.",
+            ""
+          ],
+          [
+            "Cosmelan Kit",
+            "Depigmentation kit that reduces hyperpigmentation, melasma and dark patches.",
+            ""
+          ],
+          [
+            "Cosmelan Peel",
+            "Professional depigmentation treatment for melasma and discolouration.",
+            ""
+          ],
+          [
+            "Melano Peel",
+            "Advanced depigmentation that brightens by reducing melanin production.",
+            ""
+          ],
+          [
+            "TCA Cross Peel",
+            "Specialist therapy for pitted scars using high-concentration TCA.",
+            ""
+          ],
+          [
+            "Ultra Peel",
+            "Targets acne scars, fine lines and uneven skin tone.",
+            ""
+          ],
+          [
+            "Party Peel with Mask",
+            "Potent peel and moisturising mask to restore facial radiance.",
+            ""
+          ],
+          [
+            "Yellow Ultra Peel",
+            "Retinoids, antioxidants and brightening agents for dark spots, fine wrinkles and uneven tone.",
+            ""
+          ],
+          [
+            "Intensive Peel",
+            "Treats fine lines, acne scars and hyperpigmentation.",
+            ""
+          ],
+          [
+            "Blue Radiance Peel by Obagi",
+            "Salicylic acid-based peel that clears pores, reduces wrinkles and pigmentation.",
+            ""
+          ]
+        ]
+      },
+      {
+        "h": "Body Peels",
+        "x": [
+          [
+            "Full Hands",
+            "Revitalises dry, rough hands by fading sun damage and pigmentation.",
+            ""
+          ],
+          [
+            "Feet",
+            "Removes calluses and dead skin for velvety soft feet.",
+            ""
+          ],
+          [
+            "Full Legs",
+            "Brightens and evens tone, diminishing brown spots and marks.",
+            ""
+          ],
+          [
+            "Underarms",
+            "Restores smoothness and eliminates dark spots and ingrown hairs.",
+            ""
+          ],
+          [
+            "TCA Peels for Body",
+            "Reduces stretch marks, scars and pigmentation. Per area.",
+            ""
+          ],
+          [
+            "Back Peel",
+            "Minimises breakouts and acne scars, unclogs pores and evens tone.",
+            ""
+          ]
+        ]
+      },
+      {
+        "h": "Microdermabrasion",
+        "x": [
+          [
+            "Full Body",
+            "Eliminates dullness, leaving skin velvety smooth and glowing.",
+            ""
+          ],
+          [
+            "Back",
+            "Restores radiance to the back.",
+            ""
+          ],
+          [
+            "Hands",
+            "Softens fine lines, leaving a radiant glow.",
+            ""
+          ],
+          [
+            "Legs",
+            "Minimises dullness and rejuvenates skin.",
+            ""
+          ]
+        ]
+      },
+      {
+        "h": "Advanced Solutions",
+        "x": [
+          [
+            "Salmon Sperm DNA",
+            "Deep cellular repair with peptides and nucleotides to restore collagen and hydration.",
+            ""
+          ],
+          [
+            "Lip Collagen Booster Injection",
+            "Boosts hydration, volume and smoothness for naturally supple lips.",
+            ""
+          ]
+        ]
+      },
+      {
+        "h": "Skin Boosters",
+        "x": [
+          [
+            "Volite",
+            "Infuses hyaluronic acid to improve elasticity and texture.",
+            ""
+          ],
+          [
+            "NCTF HA",
+            "Vitamins, amino acids and antioxidants revive radiance and eliminate fatigue.",
+            ""
+          ],
+          [
+            "Vital Booster",
+            "Plumps and moisturises for a youthful glow.",
+            ""
+          ],
+          [
+            "Profhilo",
+            "Tightens, moisturises and rejuvenates skin.",
+            ""
+          ],
+          [
+            "Viscoderm",
+            "Ultrapure hyaluronic acid hydrates and restores firmness.",
+            ""
+          ]
+        ]
+      },
+      {
+        "h": "Laser Hair Removal",
+        "x": [
+          [
+            "Full Face",
+            "Long-lasting reduction in hair regrowth using advanced laser technology.",
+            ""
+          ],
+          [
+            "Upper Lip",
+            "Accurate, pleasant hair removal for smooth skin.",
+            ""
+          ],
+          [
+            "Upper Lip & Chin",
+            "Smooth, hair-free complexion without waxing or threading.",
+            ""
+          ],
+          [
+            "Chin",
+            "Reduces hair growth and clears skin.",
+            ""
+          ],
+          [
+            "Underarms",
+            "Smooth, even-toned underarms free of irritation.",
+            ""
+          ],
+          [
+            "Half Hands",
+            "Smooth, long-lasting finish.",
+            ""
+          ],
+          [
+            "Full Hands",
+            "Smooth, long-lasting finish.",
+            ""
+          ],
+          [
+            "Half Legs",
+            "Long-lasting, silky finish.",
+            ""
+          ],
+          [
+            "Full Legs",
+            "Smooth legs with elegant, pain-free removal.",
+            ""
+          ],
+          [
+            "Back",
+            "Silky, hair-free back for lasting confidence.",
+            ""
+          ],
+          [
+            "Bikini Laser",
+            "Targets hair precisely, leaving skin naturally smooth.",
+            ""
+          ],
+          [
+            "Male Beard",
+            "Defines and smooths beard edges for a sleek look.",
+            ""
+          ],
+          [
+            "Side Locks",
+            "Slows hair growth with long-term laser therapy.",
+            ""
+          ]
+        ]
+      },
+      {
+        "h": "Procedures",
+        "x": [
+          [
+            "Botox",
+            "Reduces wrinkles, improves symmetry and contours the jawline.",
+            ""
+          ],
+          [
+            "Fillers",
+            "Smooth wrinkles, restore volume, treat under-eye hollows and lip lines.",
+            ""
+          ],
+          [
+            "Cryolipolysis",
+            "Freezes and eliminates stubborn fat naturally using cooling technology.",
+            ""
+          ],
+          [
+            "PRP (Hair / Eye)",
+            "Regenerative plasma encourages hair growth and thickness.",
+            ""
+          ],
+          [
+            "QR678 Neo",
+            "Delivers growth nutrients to revitalise hair follicles.",
+            ""
+          ],
+          [
+            "GFC Concentrate",
+            "Strengthens hair roots and improves scalp health for thicker hair.",
+            ""
+          ],
+          [
+            "MNRF",
+            "Microneedling with RF energy tightens, improves texture and reduces wrinkles.",
+            ""
+          ],
+          [
+            "RF Skin Tightening for Body",
+            "Non-invasive RF energy boosts collagen for firmer, younger-looking skin.",
+            ""
+          ],
+          [
+            "RF Cautery for Skin Tags & Moles",
+            "Radio wave-based lesion removal.",
+            ""
+          ],
+          [
+            "Cog Threads",
+            "Lifts sagging skin and enhances facial contours with collagen stimulation.",
+            ""
+          ],
+          [
+            "Smooth Threads",
+            "Promotes collagen for smoother, more supple skin.",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "head-spa",
+    "t": "Head Spa",
+    "i": "Immersive Japanese-inspired scalp therapies to cleanse, balance and revitalise from the roots.",
+    "g": [
+      {
+        "h": "Japanese Head Spa",
+        "x": [
+          [
+            "Detox Carbonated Head Spa",
+            "A sparkling cleanse that refreshes the scalp and awakens circulation. Removes excess oil, dandruff and build-up; boosts circulation; balances the scalp.",
+            "45–60 min"
+          ],
+          [
+            "Aromatherapy Relaxation Head Spa",
+            "An aromatic journey to quiet the mind and melt away stress. Relieves tension, promotes restful sleep, restores shine and softness.",
+            "60–75 min"
+          ],
+          [
+            "Anti-Hairfall & Strengthening Head Spa",
+            "Energises roots and fortifies each strand. Stimulates follicles, reduces thinning, improves density and strength.",
+            "75–90 min"
+          ],
+          [
+            "Moisture & Repair Head Spa",
+            "Intensive hydration to restore softness and soothe dryness. Repairs split ends, restores silky texture, soothes itchy scalp.",
+            "60 min"
+          ],
+          [
+            "Oily Scalp & Anti-Dandruff Head Spa",
+            "A clarifying ritual to purify and rebalance. Reduces flakes and itching, balances oil, leaves the scalp fresh and clean.",
+            "45–60 min"
+          ],
+          [
+            "Luxury Ayurvedic–Japanese Fusion Head Spa",
+            "Ancient Ayurveda meets Japanese refinement. Deep relaxation and mental calm, helps prevent premature greying, strengthens scalp vitality.",
+            "90–120 min"
+          ],
+          [
+            "Hammam-Inspired Head Spa Ritual",
+            "A warm, rhythmic cleanse inspired by hammam traditions. Purifies and remineralises, stimulates circulation, leaves hair radiant.",
+            "75–90 min"
+          ],
+          [
+            "Caviar Hair Rejuvenation Ritual",
+            "Caviar extracts revive, repair and restore shine. Strengthens and smoothens strands, restores elasticity and youthful radiance.",
+            "90–120 min"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hammam",
+    "t": "Hammam",
+    "i": "Marble, steam and centuries-old rituals with roots in the Roman and Byzantine empires: warm steam to open pores, a kessa scrub, a gentle massage and a cool rinse, in private marble-lined suites.",
+    "g": [
+      {
+        "h": "Why the Epsom Turkish Hammam?",
+        "x": [
+          [
+            "Cleansing Ritual for Body & Soul",
+            "A holistic experience that purifies skin and spirit through heat, steam and massage.",
+            ""
+          ],
+          [
+            "Cultural Legacy, Modern Luxury",
+            "A timeless tradition re-interpreted in a private, marble-lined suite.",
+            ""
+          ],
+          [
+            "Skin Rejuvenation",
+            "Exfoliation, unclogged pores and improved blood flow for a silky, radiant complexion.",
+            ""
+          ],
+          [
+            "Stress Relief & Spiritual Renewal",
+            "Soothing heat and rhythmic massage melt tension and promote inner calm.",
+            ""
+          ]
+        ]
+      },
+      {
+        "h": "Signature Hammam Rituals",
+        "x": [
+          [
+            "Classic Turkish Hammam",
+            "Steam, traditional black-soap cleansing and full-body exfoliation with a kessa mitt, followed by a gentle oil massage and cool rinse.",
+            "60 min"
+          ],
+          [
+            "Hammam Glow Ritual (Gold & Argan)",
+            "Traditional scrub followed by a 24K gold & Argan oil wrap to nourish and illuminate, finished with a relaxing scalp massage.",
+            "75 min"
+          ],
+          [
+            "Rose & Clay Hammam Escape",
+            "Damask rose-infused steam, pink clay body mask, gentle scrub and rose-quartz massage.",
+            "90 min"
+          ],
+          [
+            "Detox & Revive Hammam",
+            "Sea-salt & eucalyptus scrub, mint clay wrap and cooling marble rinse, ending with a revitalising head & neck massage.",
+            "60 min"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "salon",
+    "t": "Salon",
+    "i": "Hair services for women and men. Santacruz (West), Mumbai 400054.",
+    "g": [
+      {
+        "h": "§Women"
+      },
+      {
+        "h": "Haircuts",
+        "n": [
+          [
+            "Creative Director Cut",
+            "Precision cut by our Creative Director"
+          ],
+          [
+            "Senior Stylist Cut",
+            "Expert shaping and styling"
+          ],
+          [
+            "Stylist Cut",
+            "Quick, stylish cut from our trained stylist"
+          ],
+          [
+            "Fringe Trim",
+            "Soft, face-framing finish"
+          ],
+          [
+            "Child Cut (under 12)",
+            "Gentle, patient and stylish"
+          ]
+        ]
+      },
+      {
+        "h": "Colour & Highlights",
+        "n": [
+          [
+            "Creative Colour – Global + Highlights",
+            "Balayage, Ombre, Baby Lights, Colour Melt, Peekaboo, Sombré"
+          ],
+          [
+            "Per Foil Highlights"
+          ],
+          [
+            "Crown Highlights"
+          ],
+          [
+            "T-Section Highlights"
+          ],
+          [
+            "Full Highlights"
+          ],
+          [
+            "Free Spirit Colour – Per Foil / Global"
+          ],
+          [
+            "Pre-Toning"
+          ],
+          [
+            "Pre-Lightening – Per Foil / Global"
+          ],
+          [
+            "Global Hair Colouring (Ammonia Free)"
+          ],
+          [
+            "Global Hair Colouring"
+          ],
+          [
+            "Root Touch-Up",
+            "Natural or regular"
+          ]
+        ]
+      },
+      {
+        "h": "Texture",
+        "n": [
+          [
+            "Nanoplastia (Copacabana)"
+          ],
+          [
+            "QOD Prime Infusion"
+          ],
+          [
+            "Deep Healing Peptide Magic (Copacabana)"
+          ],
+          [
+            "Tressplex Collagen Treatment",
+            "All hair types and curly hair"
+          ],
+          [
+            "Smoothening",
+            "Fringe, crown or full length"
+          ]
+        ]
+      },
+      {
+        "h": "Styling",
+        "n": [
+          [
+            "Blow Dry"
+          ],
+          [
+            "Wash & Plain Dry",
+            "With conditioning"
+          ],
+          [
+            "Wash & Blow Dry",
+            "With conditioning"
+          ],
+          [
+            "Premium Wash & Blow Dry",
+            "Olaplex, Naturica or Moroccan Oil"
+          ],
+          [
+            "Crimping / Ironing"
+          ],
+          [
+            "Tongs / Roller Set"
+          ]
+        ]
+      },
+      {
+        "h": "Hair Spa",
+        "n": [
+          [
+            "Naturica Detox Ritual"
+          ],
+          [
+            "Naturica Revitalising Ritual"
+          ],
+          [
+            "Caviar Luxurious Ritual (3 Tenx)"
+          ],
+          [
+            "SKP Scalp & Hair Essential Treatment",
+            "Scalp, Hair or De-Stress Spa"
+          ],
+          [
+            "D Protein Spa"
+          ],
+          [
+            "Olaplex Spa Therapy"
+          ],
+          [
+            "Moroccan Oil Spa"
+          ],
+          [
+            "Olaplex Boost"
+          ]
+        ]
+      },
+      {
+        "h": "Head Massage",
+        "n": [
+          [
+            "Ayurvedic Oil Head Massage"
+          ],
+          [
+            "Moroccan Oil Head Massage"
+          ],
+          [
+            "Lush Organic Head Massage"
+          ],
+          [
+            "Oil Massage"
+          ],
+          [
+            "Complimentary De-Stress Massage"
+          ]
+        ]
+      },
+      {
+        "h": "§Men"
+      },
+      {
+        "h": "Men’s Haircuts",
+        "n": [
+          [
+            "Creative Director Cut"
+          ],
+          [
+            "Senior Stylist Cut"
+          ],
+          [
+            "Stylist Cut"
+          ]
+        ]
+      },
+      {
+        "h": "Shave & Beard",
+        "n": [
+          [
+            "Classic Shave"
+          ],
+          [
+            "Royal Shave"
+          ],
+          [
+            "Beard Trim"
+          ],
+          [
+            "Beard Trimming, Shaping & Wash"
+          ],
+          [
+            "Beard & Moustache Styling"
+          ],
+          [
+            "Head Shave"
+          ]
+        ]
+      },
+      {
+        "h": "Men’s Styling",
+        "n": [
+          [
+            "Hair Styling"
+          ],
+          [
+            "Wash & Blow Dry",
+            "With conditioning"
+          ],
+          [
+            "Premium Wash Upgrade"
+          ]
+        ]
+      },
+      {
+        "h": "Men’s Colour",
+        "n": [
+          [
+            "Global Hair Colouring"
+          ],
+          [
+            "Natural Global Hair Colouring"
+          ],
+          [
+            "Streaking"
+          ],
+          [
+            "Ammonia-Free Colour – Moustache / Side Lock"
+          ],
+          [
+            "Ammonia-Free Beard Colour"
+          ],
+          [
+            "Ammonia-Free Beard & Moustache Colour",
+            "Long / thick"
+          ],
+          [
+            "Pre-Lightening – Per Foil / Global"
+          ],
+          [
+            "Free Spirit Colour – Per Foil / Global"
+          ]
+        ]
+      },
+      {
+        "h": "Men’s Texture",
+        "n": [
+          [
+            "Nanoplastia (Copacabana)"
+          ],
+          [
+            "QOD Prime Infusion"
+          ],
+          [
+            "Smoothening"
+          ],
+          [
+            "Tressplex Collagen Treatment"
+          ],
+          [
+            "Deep Healing Peptide Magic (Copacabana)"
+          ]
+        ]
+      },
+      {
+        "h": "Men’s Hair Spa",
+        "n": [
+          [
+            "Naturica Detox Ritual"
+          ],
+          [
+            "Naturica Revitalising Ritual"
+          ],
+          [
+            "Caviar Luxurious Ritual (3 Tenx)"
+          ],
+          [
+            "Korean Head Ritual"
+          ],
+          [
+            "Moroccan Oil Spa"
+          ],
+          [
+            "D Protein Spa"
+          ],
+          [
+            "SKP Scalp Essential Treatment"
+          ],
+          [
+            "SKP Hair Essential Treatment"
+          ]
+        ]
+      },
+      {
+        "h": "Men’s Head Massage",
+        "n": [
+          [
+            "Ayurvedic Oil Head Massage"
+          ],
+          [
+            "Oil Massage"
+          ],
+          [
+            "Moroccan Oil Head Massage"
+          ],
+          [
+            "Lush Organic Head Massage"
+          ]
+        ]
+      }
+    ]
+  }
+]

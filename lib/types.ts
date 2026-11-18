@@ -65,7 +65,7 @@ export type NavLocation = {
 
 export type SeoNav = {
   categories: Category[];
-  primaryCategory: Record<string, string>;
+  primaryCategory: Record<string, string | string[]>;
   locations: NavLocation[];
   footerServices: { label: string; href: string }[];
   popularSearches: { label: string; href: string }[];

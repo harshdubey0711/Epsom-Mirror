@@ -56,10 +56,28 @@ export function getTreatment(slug: string): TreatmentRef | undefined {
   return getAllTreatments().find((t) => t.slug === slug);
 }
 
+function asSlugList(value: string | string[] | undefined): string[] {
+  if (typeof value === "string" && value) return [value];
+  if (Array.isArray(value)) {
+    return value.filter((slug): slug is string => typeof slug === "string" && slug.length > 0);
+  }
+  return [];
+}
+
+export function getTreatmentCategorySlugs(treatmentSlug: string): string[] {
+  const fromMembership = getCategories()
+    .filter((category) => category.treatments.some((treatment) => treatment.slug === treatmentSlug))
+    .map((category) => category.slug);
+  const fromPrimary = asSlugList(seoNav.primaryCategory[treatmentSlug]);
+  return [...new Set([...fromMembership, ...fromPrimary])];
+}
+
 export function getPrimaryCategory(treatmentSlug: string): Category | undefined {
-  const catSlug = seoNav.primaryCategory[treatmentSlug];
-  if (!catSlug) return undefined;
-  return getCategory(catSlug);
+  const primarySlug =
+    asSlugList(seoNav.primaryCategory[treatmentSlug])[0] ??
+    getTreatmentCategorySlugs(treatmentSlug)[0];
+  if (!primarySlug) return undefined;
+  return getCategory(primarySlug);
 }
 
 export function getTreatmentDisplayName(slug: string, categorySlug?: string): string {

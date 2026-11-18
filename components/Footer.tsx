@@ -11,13 +11,13 @@ export function Footer() {
             <Link href="/" className="inline-flex items-center">
   <Image
     src="/assets/images/logo/logo-white.webp"
-    alt="Epsom Cryo Spa"
+    alt="Epsom Wellness & Longevity"
     width={300}
     height={110}
     className="h-16 md:h-20 w-auto object-contain"
   />
 </Link>
-            <h3 className="font-display text-xl text-epsom-ink mb-2">Epsom Wellness</h3>
+            <h3 className="font-display text-xl text-epsom-ink mb-2">Epsom Wellness &amp; Longevity</h3>
             <p className="text-epsom-muted text-sm">
               Mumbai&apos;s premier cryotherapy &amp; wellness center for recovery, biohacking, and luxury
               self-care.
@@ -64,16 +64,15 @@ export function Footer() {
                 <li key={loc.id}>
                   <span className="text-epsom-ink font-medium">{loc.name}</span>
                   <div className="mt-1 flex flex-wrap gap-3">
-                    <Link href={`/locations/${loc.id}/`} className="hover:text-epsom-maroon">
-                      Get Directions
-                    </Link>
+                    
                     <a
                       href={loc.gmbUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-epsom-maroon"
                     >
-                      View on Google
+                       Get Directions
+                      
                     </a>
                   </div>
                 </li>
@@ -119,7 +118,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-epsom-crystal mt-12 pt-8 text-center text-epsom-muted text-sm">
-          <p>&copy; 2026 Epsom Cryo Spa. All rights reserved.</p>
+          <p>&copy; 2026 Epsom Wellness & Longevity. All rights reserved.</p>
           <p className="mt-2 text-xs">Cryotherapy in Mumbai | IV Drip Therapy | Wellness Center Mumbai</p>
         </div>
       </div>

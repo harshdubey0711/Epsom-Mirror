@@ -54,3 +54,4 @@ echo
 echo "Live: https://www.epsomwellnessandlongevity.com"
 echo "Preview: https://main.${APP_ID}.amplifyapp.com"
 echo "Console: https://${AWS_REGION}.console.aws.amazon.com/amplify/apps/${APP_ID}"
+

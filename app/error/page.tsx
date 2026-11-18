@@ -2,8 +2,8 @@ import Link from "next/link";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata = buildMetadata({
-  title: "Error | Epsom Cryo Spa",
-  description: "Something went wrong. Please contact Epsom Cryo Spa.",
+  title: "Error | Epsom Wellness & Longevity",
+  description: "Something went wrong. Please contact Epsom Wellness & Longevity.",
   path: "/error/",
 });
 

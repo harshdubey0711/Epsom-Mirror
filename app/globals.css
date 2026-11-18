@@ -97,23 +97,19 @@
       flex flex-col items-center justify-center text-epsom-maroon font-medium text-sm bg-epsom-soft/40
       hover:bg-epsom-maroon/10 transition-colors text-center px-4;
   }
-  .category-band {
-    @apply pt-24 pb-28 md:pt-28 md:pb-32 border-l-4 border-epsom-maroon/35;
-  }
-
   /* Horizontal treatment strip — CSS auto-scroll + JS L/R under */
 .marquee-shell {
-  @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  @apply w-full max-w-[96rem] mx-auto px-4 sm:px-6 lg:px-8;
 }
   .treatment-marquee {
     overflow: hidden;
+    touch-action: pan-y pinch-zoom;
   }
   .treatment-marquee-track {
     @apply flex items-stretch;
-    touch-action: pan-y pinch-zoom;
   }
   .treatment-marquee-slide {
-    @apply flex shrink-0 w-72;
+    @apply flex shrink-0 w-[min(17.5rem,calc(100vw-3rem))] sm:w-64 md:w-72 lg:w-80;
     margin-right: 1.25rem; /* replaces gap-5 so the last card also has spacing at the loop seam */
   }
   /* Pause the scroll while hovering, resume when the mouse leaves */
@@ -121,7 +117,7 @@
     animation-play-state: paused;
   }
   .marquee-nav {
-    @apply flex items-center justify-center gap-3 mt-8 mb-2;
+    @apply flex items-center justify-center gap-3 mt-6 mb-0;
   }
   .marquee-btn {
     @apply w-11 h-11 rounded-full border border-epsom-maroon/50 text-epsom-maroon
@@ -137,6 +133,20 @@
   }
   .treatment-slide {
     @apply flex-shrink-0 w-64 snap-start;
+  }
+}
+
+.category-band {
+  border-left-width: 4px;
+  border-left-color: rgb(211 150 69 / 0.35);
+  padding-top: 3rem;
+  padding-bottom: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .category-band {
+    padding-top: 4rem;
+    padding-bottom: 3rem;
   }
 }
 
