@@ -1,34 +1,32 @@
-/** One treatment row in the menu (after flattening). */
-export type MenuFlatItem = {
+
+/** One treatment or salon service in the menu data. */
+export type MenuEntry = {
+  name: string;
+  description?: string;
+  duration?: string;
+  price?: number;
+  image?: string;
+  imageAlt?: string;
+};
+
+/** A category group. Salon groups can contain services instead of treatments. */
+export type MenuGroup = {
   groupTitle: string;
-  title: string;
-  description: string;
-  durationMeta?: string;
-  /** Placeholder until real pricing; single value or keyed by duration variant later. */
-  price: number;
+  treatments?: MenuEntry[];
+  services?: MenuEntry[];
+  image?: string;
+  imageAlt?: string;
 };
 
-export type MenuItemPage = {
-  items: MenuFlatItem[];
-};
-
-export type MenuRawSection = {
-  h: string;
-  x?: [string, string, string?][];
-  n?: [string, string?][];
-};
-
+/** A complete menu category. */
 export type MenuCategory = {
   id: string;
   title: string;
-  intro: string;
-  sections: MenuRawSection[];
+  description?: string;
+  /** Image path for the category image slot beside the menu search bar. */
+  image?: string;
+  imageAlt?: string;
+  groups: MenuGroup[];
 };
 
-/** Reference JSON shape from approval site (`var M`). */
-export type MenuReferenceCategory = {
-  id: string;
-  t: string;
-  i: string;
-  g: MenuRawSection[];
-};
+export type MenuReferenceCategory = MenuCategory;

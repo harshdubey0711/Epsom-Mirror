@@ -30,6 +30,22 @@
       "mapsUrl": "https://maps.google.com/?q=Epsom+Cryo+Spa+Andheri",
       "gmbUrl": "https://www.google.com/maps/search/?api=1&query=Epsom+Cryo+Spa+Andheri+West",
       "bookingUrl": "https://booking.epsomcryospa.com/andheri"
+    },
+    {
+      "id": "colaba",
+      "name": "Colaba",
+      "address": "First Floor, Kamal Mansion, 4/27, Arthur Bunder Road, near Radio Club, Apollo Bandar, Colaba, Mumbai, Maharashtra 400005",
+      "mapsUrl": "https://maps.google.com/?q=Epsom+Wellness+Colaba",
+      "gmbUrl": "https://www.google.com/maps/search/?api=1&query=Epsom+Wellness+Colaba",
+      "bookingUrl": "https://booking.epsomcryospa.com/colaba"
+    },
+    {
+      "id": "powai",
+      "name": "Powai",
+      "address": "3rd Floor, Powai Plaza, Unit 401, Central Avenue, opposite Nirvana Park, Hiranandani Gardens, Powai, Mumbai, Maharashtra 400076",
+      "mapsUrl": "https://maps.google.com/?q=Epsom+Wellness+Powai",
+      "gmbUrl": "https://www.google.com/maps/search/?api=1&query=Epsom+Wellness+Powai",
+      "bookingUrl": "https://booking.epsomcryospa.com/powai"
     }
   ],
   "whatsapp": {

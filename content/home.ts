@@ -92,6 +92,26 @@ export const homeLocations: HomeLocation[] = [
       "Discover wellness, recovery and longevity experiences designed around your wellbeing.",
     href: "/andheri/",
   },
+  {
+    id: "colaba",
+    name: "Colaba",
+    city: "Mumbai",
+    address: "Kamal Mansion, Arthur Bunder Road, near Radio Club",
+    image: "/assets/images/epsom-final-images/about-banner-pc.webp",
+    description:
+      "Advanced recovery and wellness therapies in South Mumbai, near the Radio Club in Colaba.",
+    href: "/colaba/",
+  },
+  {
+    id: "powai",
+    name: "Powai",
+    city: "Mumbai",
+    address: "Powai Plaza, Hiranandani Gardens, opposite Nirvana Park",
+    image: "/assets/images/epsom-final-images/about-banner-pc.webp",
+    description:
+      "Recovery, IV therapy, and wellness experiences in Hiranandani Gardens, Powai.",
+    href: "/powai/",
+  },
 ];
 
 export const homeCategorySections: HomeCategorySection[] = [

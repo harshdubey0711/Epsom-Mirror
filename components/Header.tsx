@@ -31,7 +31,7 @@ export function Header() {
     };
   }, [mobileOpen]);
 
-  
+
   return (
     <div className="border-b border-black/10 bg-white">
       <div className="bg-epsom-teal text-white text-xs sm:text-sm">
@@ -82,22 +82,21 @@ export function Header() {
 
       <header
         id="site-header"
-        className={`sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-black/10 transition-shadow duration-300 overflow-visible ${
-          scrolled ? "shadow-soft" : ""
-        }`}
+        className={`sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-black/10 transition-shadow duration-300 overflow-visible ${scrolled ? "shadow-soft" : ""
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-visible">
           <div className="flex items-center justify-between py-3">
-           <Link href="/" className="flex-shrink-0 flex items-center">
-  <Image
-    src="/assets/images/logo/logo-white.webp"
-    alt="Epsom Wellness & Longevity"
-    width={280}
-    height={100}
-    className="h-16 md:h-20 w-auto object-contain"
-    priority
-  />
-</Link>
+            <Link href="/" className="flex-shrink-0 flex items-center">
+              <Image
+                src="/assets/images/logo/logo-white.webp"
+                alt="Epsom Wellness & Longevity"
+                width={280}
+                height={100}
+                className="h-16 md:h-20 w-auto object-contain"
+                priority
+              />
+            </Link>
 
             <nav className="hidden lg:flex items-center gap-6 overflow-visible" aria-label="Primary">
               <Link href="/" className="nav-link-accent">
@@ -119,7 +118,7 @@ export function Header() {
                     setLocOpen(false);
                   }}
                 >
-                  Services
+                  Our Longevity Programs
                   <i className="fa-solid fa-chevron-down text-[10px]" aria-hidden="true" />
                 </button>
               </div>
@@ -143,7 +142,7 @@ export function Header() {
                     {seoNav.locations.map((loc) => (
                       <Link
                         key={loc.slug}
-                        href={`/locations/${loc.slug}/`}
+                        href={`/${loc.slug}/`}
                         role="menuitem"
                         onClick={() => setLocOpen(false)}
                       >
@@ -154,15 +153,17 @@ export function Header() {
                 ) : null}
               </div>
 
+              <Link href="/menu/" className="nav-link-accent">
+                Services
+              </Link>
+
               <Link href="/about/" className="nav-link-accent">
                 About Us
               </Link>
               <Link href="/blog/" className="nav-link-accent">
                 Blog
               </Link>
-              <Link href="/menu/" className="nav-link-accent">
-                Menu
-              </Link>
+
               <Link href="/franchise/" className="nav-link-accent">
                 Franchise
               </Link>
@@ -203,17 +204,17 @@ export function Header() {
                     {cat.name}
                   </Link>
                   <ul className="mt-3 space-y-2 text-xs text-neutral-600">
-                   {cat.treatments.map((t) => (
-  <li key={`${cat.slug}-${t.name}`}>
-    <TreatmentLink
-      treatmentSlug={t.slug}
-      categorySlug={cat.slug}
-      onClick={() => setMegaOpen(false)}
-    >
-      {t.name}
-    </TreatmentLink>
-  </li>
-))}
+                    {cat.treatments.map((t) => (
+                      <li key={`${cat.slug}-${t.name}`}>
+                        <TreatmentLink
+                          treatmentSlug={t.slug}
+                          categorySlug={cat.slug}
+                          onClick={() => setMegaOpen(false)}
+                        >
+                          {t.name}
+                        </TreatmentLink>
+                      </li>
+                    ))}
                     <li>
                       <Link
                         href={`/${cat.slug}/`}
@@ -232,12 +233,11 @@ export function Header() {
       </header>
 
       <div
-        className={`fixed inset-y-0 right-0 w-80 max-w-full bg-white z-[60] transform transition-transform lg:hidden shadow-soft-lg border-l border-black/10 overflow-y-auto ${
-          mobileOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+        className={`fixed inset-y-0 right-0 w-80 max-w-full bg-white z-[60] transform transition-transform lg:hidden shadow-soft-lg border-l border-black/10 overflow-y-auto ${mobileOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
         <div className="p-6 flex justify-between items-center border-b border-black/10">
-          <span className="font-display text-black">Menu</span>
+          <span className="font-display text-black">Services</span>
           <button
             type="button"
             className="text-black text-xl p-2"
@@ -258,7 +258,7 @@ export function Header() {
             aria-expanded={mobileServices}
             onClick={() => setMobileServices((v) => !v)}
           >
-            <span>Services</span>
+            <span>Our Longevity Programs</span>
             <i className="fa-solid fa-chevron-down text-[10px]" aria-hidden="true" />
           </button>
           {mobileServices ? (
@@ -272,29 +272,7 @@ export function Header() {
                   >
                     {cat.name}
                   </Link>
-                  <ul className="mt-2 space-y-1.5 text-xs text-neutral-600">
-                    {cat.treatments.slice(0, 5).map((t) => (
-                      <li key={t.slug}>
-                        <TreatmentLink
-                          treatmentSlug={t.slug}
-                          categorySlug={cat.slug}
-                          className="hover:text-black"
-                          onClick={() => setMobileOpen(false)}
-                        >
-                          {t.name}
-                        </TreatmentLink>
-                      </li>
-                    ))}
-                    <li>
-                      <Link
-                        href={`/${cat.slug}/`}
-                        className="text-epsom-deep font-medium"
-                        onClick={() => setMobileOpen(false)}
-                      >
-                        View all →
-                      </Link>
-                    </li>
-                  </ul>
+
                 </div>
               ))}
             </div>
@@ -314,7 +292,7 @@ export function Header() {
               {seoNav.locations.map((loc) => (
                 <Link
                   key={loc.slug}
-                  href={`/locations/${loc.slug}/`}
+                  href={`/${loc.slug}/`}
                   className="block text-black hover:text-epsom-deep py-1"
                   onClick={() => setMobileOpen(false)}
                 >
@@ -324,15 +302,17 @@ export function Header() {
             </div>
           ) : null}
 
+          <Link href="/menu/" className="text-black hover:text-epsom-deep py-2" onClick={() => setMobileOpen(false)}>
+            Services
+          </Link>
+
           <Link href="/about/" className="text-black hover:text-epsom-deep py-2" onClick={() => setMobileOpen(false)}>
             About Us
           </Link>
           <Link href="/blog/" className="text-black hover:text-epsom-deep py-2" onClick={() => setMobileOpen(false)}>
             Blog
           </Link>
-          <Link href="/menu/" className="text-black hover:text-epsom-deep py-2" onClick={() => setMobileOpen(false)}>
-            Menu
-          </Link>
+
           <Link
             href="/franchise/"
             className="text-black hover:text-epsom-deep py-2"

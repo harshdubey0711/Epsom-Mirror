@@ -1,300 +1,656 @@
 "use client";
 
-import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { DEFAULT_MENU_CATEGORY_ID, menuCategories } from "@/content/menu";
-import { buildMenuPages, formatMenuPrice } from "@/lib/menu-pagination";
-import { siteConfig } from "@/lib/site";
+import { useMemo, useState } from "react";
+import {
+  DEFAULT_MENU_CATEGORY_ID,
+  menuCategories,
+} from "@/content/menu";
+import type { MenuEntry, MenuGroup } from "@/lib/menu-types";
+import { siteConfig, whatsappChatUrl } from "@/lib/site";
 
-/*
- * Palette (from the live menu page)
- *   bg    #FAF0D9  page background (set by the layout/page, not this component)
- *   pill  #F3E6C4  tab track, chips, duration tags
- *   card  #FFF8EC  menu sheet surface
- *   ink   #2A2118  primary text
- *   mute  #7D6A52  secondary text
- *   acc   #1F6B63  teal: headings, links, prices, hover
- *   gold  #D39645  active tab, buttons, accent rule
- *   line  #E3D2AC  borders and dividers
- */
+type SalonAudience = "women" | "men";
 
-function formatPhoneDisplay(e164: string): string {
-  const digits = e164.replace(/\D/g, "");
+type DisplayGroup = {
+  id: string;
+  groupTitle: string;
+  entries: MenuEntry[];
+};
+
+function getGroupEntries(group: MenuGroup): MenuEntry[] {
+  return group.treatments ?? group.services ?? [];
+}
+
+function formatPhoneDisplay(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
   if (digits.length === 12 && digits.startsWith("91")) {
     return `${digits.slice(2, 7)} ${digits.slice(7)}`;
   }
-  return e164;
+  return phone;
 }
 
-const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6B63]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent";
+function splitDurations(duration?: string): string[] {
+  if (!duration) return [];
+  if (!duration.includes("·")) return [duration.trim()];
 
-const goldButton =
-  "bg-[#D39645] text-[#2A2118] shadow-[0_6px_18px_rgba(42,33,24,0.12)] transition-all duration-200 hover:opacity-90";
+  const parts = duration
+    .split("·")
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+  const unit = parts[parts.length - 1].replace(/^[\d–-]+\s*/, "");
+
+  return parts.map((part) =>
+    /^[\d–-]+$/.test(part) && unit ? `${part} ${unit}` : part
+  );
+}
+
+function getSalonAudience(groupTitle: string): SalonAudience | null {
+  const normalizedTitle = groupTitle.replace(/^§/, "").trim().toLowerCase();
+  if (normalizedTitle === "women") return "women";
+  if (normalizedTitle === "men") return "men";
+  return null;
+}
+
+function getSalonGroups(
+  groups: MenuGroup[],
+  audience: SalonAudience
+): DisplayGroup[] {
+  let currentAudience: SalonAudience = "women";
+
+  return groups.flatMap((group, index) => {
+    const markerAudience = getSalonAudience(group.groupTitle);
+
+    if (markerAudience) {
+      currentAudience = markerAudience;
+      return [];
+    }
+
+    if (currentAudience !== audience) return [];
+
+    const entries = getGroupEntries(group);
+    if (entries.length === 0) return [];
+
+    return [{
+      id: `${index}-${group.groupTitle}`,
+      groupTitle: group.groupTitle,
+      entries,
+    }];
+  });
+}
+
+function getRegularGroups(groups: MenuGroup[]): DisplayGroup[] {
+  return groups.flatMap((group, index) => {
+    if (getSalonAudience(group.groupTitle)) return [];
+
+    const entries = getGroupEntries(group);
+    if (entries.length === 0) return [];
+
+    return [{
+      id: `${index}-${group.groupTitle}`,
+      groupTitle: group.groupTitle,
+      entries,
+    }];
+  });
+}
+
+function countServices(groups: MenuGroup[]): number {
+  return groups.reduce(
+    (total, group) => total + getGroupEntries(group).length,
+    0
+  );
+}
 
 export function MenuExperience() {
-  const [categoryId, setCategoryId] = useState(DEFAULT_MENU_CATEGORY_ID);
-  const [pageIndex, setPageIndex] = useState(0);
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
-  const dotRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [categoryId, setCategoryId] = useState(
+    menuCategories.some((category) => category.id === "luxury-spa")
+      ? "luxury-spa"
+      : DEFAULT_MENU_CATEGORY_ID
+  );
+  const [searchQuery, setSearchQuery] = useState("");
+  const [openGroupId, setOpenGroupId] = useState<string | null>(null);
+  const [openEntryId, setOpenEntryId] = useState<string | null>(null);
+  const [salonAudience, setSalonAudience] = useState<SalonAudience>("women");
 
-  const category = useMemo(
-    () => menuCategories.find((c) => c.id === categoryId) ?? menuCategories[0],
-    [categoryId]
+  const selectedCategory =
+    menuCategories.find((category) => category.id === categoryId) ??
+    menuCategories[0];
+
+  const isSalon = selectedCategory?.id === "salon";
+  const normalizedQuery = searchQuery.trim().toLocaleLowerCase();
+
+  const allSalonWomenGroups = useMemo(
+    () => selectedCategory && isSalon
+      ? getSalonGroups(selectedCategory.groups, "women")
+      : [],
+    [isSalon, selectedCategory]
   );
 
-  const pages = useMemo(() => (category ? buildMenuPages(category) : []), [category]);
-  const pageCount = pages.length;
-
-  const syncPageFromScroll = useCallback(() => {
-    const el = sliderRef.current;
-    if (!el || el.clientWidth <= 0) return;
-    const i = Math.round(el.scrollLeft / el.clientWidth);
-    setPageIndex(Math.min(Math.max(0, i), Math.max(0, pageCount - 1)));
-  }, [pageCount]);
-
-  const scrollToPage = useCallback(
-    (index: number) => {
-      const el = sliderRef.current;
-      if (!el) return;
-      const clamped = Math.min(Math.max(0, index), Math.max(0, pageCount - 1));
-      el.scrollTo({ left: clamped * el.clientWidth, behavior: "smooth" });
-      setPageIndex(clamped);
-    },
-    [pageCount]
+  const allSalonMenGroups = useMemo(
+    () => selectedCategory && isSalon
+      ? getSalonGroups(selectedCategory.groups, "men")
+      : [],
+    [isSalon, selectedCategory]
   );
 
-  const selectCategory = useCallback((id: string) => {
-    setCategoryId(id);
-    setPageIndex(0);
-    const el = sliderRef.current;
-    if (el) el.scrollLeft = 0;
-    const tab = tabRefs.current[id];
-    tab?.scrollIntoView({ inline: "center", block: "nearest" });
-  }, []);
+  const allSalonWomenCount = allSalonWomenGroups.reduce(
+    (total, group) => total + group.entries.length,
+    0
+  );
+  const allSalonMenCount = allSalonMenGroups.reduce(
+    (total, group) => total + group.entries.length,
+    0
+  );
 
-  useEffect(() => {
-    setPageIndex(0);
-    const el = sliderRef.current;
-    if (el) el.scrollLeft = 0;
-    const tab = tabRefs.current[categoryId];
-    tab?.scrollIntoView({ inline: "center", block: "nearest" });
-  }, [categoryId]);
+  const visibleGroups = useMemo(() => {
+    if (!selectedCategory) return [];
 
-  useEffect(() => {
-    const el = sliderRef.current;
-    if (!el) return;
-    const onScroll = () => syncPageFromScroll();
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
-  }, [syncPageFromScroll, categoryId, pages]);
+    const sourceGroups = isSalon
+      ? getSalonGroups(selectedCategory.groups, salonAudience)
+      : getRegularGroups(selectedCategory.groups);
 
-  // Keep the active dot visible inside the scrollable dots strip
-  useEffect(() => {
-    dotRefs.current[pageIndex]?.scrollIntoView({
-      inline: "center",
-      block: "nearest",
-    });
-  }, [pageIndex, categoryId]);
+    if (!normalizedQuery) return sourceGroups;
+
+    return sourceGroups
+      .map((group) => ({
+        ...group,
+        entries: group.entries.filter((entry) => {
+          const searchableText = [
+            group.groupTitle,
+            entry.name,
+            entry.description ?? "",
+            entry.duration ?? "",
+          ].join(" ").toLocaleLowerCase();
+
+          return searchableText.includes(normalizedQuery);
+        }),
+      }))
+      .filter((group) => group.entries.length > 0);
+  }, [isSalon, normalizedQuery, salonAudience, selectedCategory]);
+
+  const visibleServiceCount = visibleGroups.reduce(
+    (total, group) => total + group.entries.length,
+    0
+  );
 
   const phones = siteConfig.contact.phones;
-  const domain = siteConfig.domain.replace(/^https?:\/\//, "");
+  const primaryPhone = phones[0];
+  const whatsappUrl = whatsappChatUrl();
+
+  function handleCategoryChange(nextCategoryId: string) {
+    setCategoryId(nextCategoryId);
+    setSearchQuery("");
+    setOpenGroupId(null);
+    setOpenEntryId(null);
+    setSalonAudience("women");
+  }
+
+  function toggleGroup(groupId: string) {
+    setOpenGroupId((current) => current === groupId ? null : groupId);
+  }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 sm:pb-24 text-[#2A2118] overflow-x-clip">
-      {/* Category tabs */}
+    <main className="epsom-menu min-h-screen overflow-x-clip bg-[#FAF0D9] pb-32 text-[#2A2118]">
+      <style>{`
+        .epsom-menu .menu-scrollbar-hidden {
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+        .epsom-menu .menu-scrollbar-hidden::-webkit-scrollbar {
+          display: none;
+        }
+        .epsom-menu .menu-accordion-content {
+          display: grid;
+          grid-template-rows: 0fr;
+          opacity: 0;
+          transition:
+            grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 260ms ease;
+        }
+        .epsom-menu .menu-accordion-content[data-open="true"] {
+          grid-template-rows: 1fr;
+          opacity: 1;
+        }
+        .epsom-menu .menu-accordion-inner {
+          min-height: 0;
+          overflow: hidden;
+        }
+        .epsom-menu .menu-service-content {
+          display: grid;
+          grid-template-rows: 0fr;
+          opacity: 0;
+          transition:
+            grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 220ms ease;
+        }
+        .epsom-menu .menu-service-content[data-open="true"] {
+          grid-template-rows: 1fr;
+          opacity: 1;
+        }
+        .epsom-menu .menu-service-inner {
+          min-height: 0;
+          overflow: hidden;
+        }
+        .epsom-menu .menu-service-chevron {
+          transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .epsom-menu .menu-service-chevron[data-open="true"] {
+          transform: rotate(45deg);
+        }
+        .epsom-menu .menu-chevron {
+          transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .epsom-menu .menu-chevron[data-open="true"] {
+          transform: rotate(45deg);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .epsom-menu *,
+          .epsom-menu *::before,
+          .epsom-menu *::after {
+            scroll-behavior: auto !important;
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+      `}</style>
+
+      {/* Horizontal category navigation */}
       <nav
-        className="flex gap-2.5 overflow-x-auto py-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:justify-center sm:flex-wrap overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         aria-label="Menu categories"
+        className="sticky top-[88px] z-40 border-y border-[#E6D8C0] bg-[#FAF0D9]/95 px-3 py-3 backdrop-blur-md md:top-[104px] sm:px-5"
       >
-        {menuCategories.map((cat) => {
-          const active = cat.id === categoryId;
-          return (
-            <Link
-              key={cat.id}
-              href="/menu/"
-              ref={(node) => {
-                tabRefs.current[cat.id] = node;
-              }}
-              className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 ${focusRing} ${active
-                ? "bg-[#D39645] text-[#2A2118] shadow-[0_6px_18px_rgba(42,33,24,0.12)]"
-                : "bg-[#F3E6C4] text-[#7D6A52] border border-[#E3D2AC] hover:border-[#1F6B63] hover:text-[#1F6B63]"
-                }`}
-              aria-current={active ? "true" : undefined}
-              onClick={(e) => {
-                e.preventDefault();
-                selectCategory(cat.id);
-              }}
-            >
-              {cat.title}
-            </Link>
-          );
-        })}
-      </nav>
+        <div className="menu-scrollbar-hidden mx-auto flex max-w-5xl items-center gap-2 overflow-x-auto sm:justify-center">
+          {menuCategories.map((category) => {
+            const active = category.id === categoryId;
 
-      {/* Intro */}
-      {category?.intro ? (
-        <p className="mx-auto mt-10 sm:mt-12 max-w-2xl text-center text-[#7D6A52] text-base sm:text-lg leading-8">
-          {category.intro}
-        </p>
-      ) : null}
-
-      {/* Menu sheet */}
-      <section
-        className="mt-10 sm:mt-12 rounded-3xl bg-[#FFF8EC] border border-[#E3D2AC] shadow-[0_16px_40px_rgba(42,33,24,0.10)]"
-        aria-label={`${category?.title} menu`}
-      >
-        <div
-          ref={sliderRef}
-          className="flex overflow-x-auto snap-x snap-mandatory overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          aria-live="polite"
-          aria-label={`${category?.title} menu pages`}
-        >
-          {pages.map((page, pi) => {
-            let lastGroup = "";
             return (
-              <div
-                key={`${categoryId}-page-${pi}`}
-                className="flex-[0_0_100%] w-full shrink-0 snap-start snap-always min-w-0 box-border px-6 py-8 sm:px-12 sm:py-12"
+              <button
+                key={category.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => handleCategoryChange(category.id)}
+                className={`shrink-0 rounded-full border px-4 py-2.5 text-xs font-semibold transition-all duration-300 sm:px-5 sm:text-sm ${active
+                  ? "border-[#D39645] bg-[#D39645] text-[#2A2118] shadow-[0_5px_14px_rgba(211,150,69,0.24)] hover:-translate-y-0.5 hover:bg-[#F5B64E] hover:border-[#F5B64E] hover:shadow-[0_8px_18px_rgba(211,150,69,0.28)]"
+                  : "border-[#E3D5BE] bg-[#F3E6C4] text-[#5B4937] hover:-translate-y-0.5 hover:border-[#D39645] hover:bg-[#D39645] hover:text-[#2A2118] hover:shadow-[0_6px_16px_rgba(211,150,69,0.20)]"
+                  }`}
               >
-                {page.items.map((item, itemIndex) => {
-                  const showHeading = item.groupTitle !== lastGroup;
-                  if (showHeading) lastGroup = item.groupTitle;
-                  const isFirstOnPage = itemIndex === 0;
-                  return (
-                    <article key={`${pi}-${itemIndex}-${item.title}`}>
-                      {showHeading ? (
-                        <header className={isFirstOnPage ? "mb-2" : "mt-12 mb-2"}>
-                          <h2 className="font-display text-2xl sm:text-3xl text-[#1F6B63] leading-tight">
-                            {item.groupTitle}
-                          </h2>
-                          <span
-                            className="mt-3 block h-0.5 w-10 rounded-full bg-[#D39645]"
-                            aria-hidden="true"
-                          />
-                        </header>
-                      ) : null}
-
-                      <div className="py-5 border-b border-[#E3D2AC] last:border-b-0">
-                        <div className="flex items-baseline gap-3">
-                          <h3 className="font-semibold text-[#2A2118] text-base sm:text-lg leading-snug">
-                            {item.title}
-                          </h3>
-                          <span
-                            className="flex-1 min-w-4 translate-y-[-3px] border-b border-dotted border-[#7D6A52]/40"
-                            aria-hidden="true"
-                          />
-                          <span className="font-semibold text-[#1F6B63] text-base sm:text-lg tabular-nums shrink-0">
-                            {formatMenuPrice(item.price)}
-                          </span>
-                        </div>
-
-                        {item.durationMeta ? (
-                          <span className="inline-block mt-2.5 text-xs font-medium text-[#1F6B63] bg-[#F3E6C4] rounded-full px-3 py-1">
-                            {item.durationMeta}
-                          </span>
-                        ) : null}
-
-                        {item.description ? (
-                          <p className="mt-3 max-w-xl text-[#7D6A52] text-sm sm:text-[15px] leading-7">
-                            {item.description}
-                          </p>
-                        ) : null}
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
+                {category.title}
+              </button>
             );
           })}
         </div>
-      </section>
+      </nav>
 
-      {/* Pagination */}
-      {pageCount > 1 ? (
-        <div
-          className="mt-8 flex w-full max-w-full items-center justify-center gap-3 sm:gap-5"
-          role="group"
-          aria-label="Menu page navigation"
-        >
-          <button
-            type="button"
-            className={`flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full ${goldButton} disabled:opacity-30 disabled:pointer-events-none ${focusRing}`}
-            aria-label="Previous page"
-            disabled={pageIndex <= 0}
-            onClick={() => scrollToPage(pageIndex - 1)}
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        {/* Search bar: full width, matching the reference page. */}
+        <section className="mx-auto mt-5 max-w-4xl sm:mt-7">
+          <label className="relative block min-w-0">
+            <span className="sr-only">Search treatments and services</span>
+
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#987A58]"
+            >
+              <circle
+                cx="10.8"
+                cy="10.8"
+                r="6.8"
+                stroke="currentColor"
+                strokeWidth="1.7"
+              />
+              <path
+                d="m16 16 4.2 4.2"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder={
+                isSalon
+                  ? "Search salon services..."
+                  : "Search treatments and services..."
+              }
+              className="h-12 w-full rounded-full border border-[#E3D5BE] bg-[#FFF8EC] pl-12 pr-11 text-xs text-[#2A2118] shadow-[0_6px_20px_rgba(42,33,24,0.045)] outline-none transition placeholder:text-[#A99579] focus:border-[#D39645] focus:ring-2 focus:ring-[#D39645]/20 sm:h-14 sm:text-sm"
+            />
+
+            {searchQuery ? (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-[#806A50] transition hover:bg-[#D39645] hover:text-[#2A2118]"
+              >
+                <span aria-hidden="true" className="text-xl leading-none">
+                  ×
+                </span>
+              </button>
+            ) : null}
+          </label>
+        </section>
+
+        {/* Category image on the left and category information on the right.
+            The image path is read from the selected category's `image` field in menu.raw.json. */}
+        <section className="mx-auto mt-6 grid max-w-4xl grid-cols-1 items-center gap-5 sm:mt-8 sm:grid-cols-[280px_minmax(0,1fr)] sm:gap-7 md:gap-8">
+          <div
+            className="relative mx-auto aspect-[1.52/1] w-full max-w-[340px] overflow-hidden bg-[#F3E6C4] sm:mx-0 sm:w-[280px] sm:max-w-none"
+            style={{
+              borderTopLeftRadius: "50% 34%",
+              borderTopRightRadius: "50% 34%",
+              borderBottomLeftRadius: "16px",
+              borderBottomRightRadius: "16px",
+            }}
           >
-            <i className="fa-solid fa-chevron-left text-sm" aria-hidden="true" />
-          </button>
-
-          <div className="flex min-w-0 flex-1 flex-col items-center gap-1.5 sm:gap-2.5">
-            {/* Scrollable dots strip: never pushes the arrows off-screen */}
-            <div className="w-full max-w-full overflow-x-auto overscroll-x-contain py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              <div className="mx-auto flex w-max min-w-full items-center justify-center gap-2 px-1">
-                {pages.map((_, i) => (
-                  <button
-                    key={i}
-                    ref={(node) => {
-                      dotRefs.current[i] = node;
-                    }}
-                    type="button"
-                    onClick={() => scrollToPage(i)}
-                    aria-label={`Go to page ${i + 1}`}
-                    aria-current={i === pageIndex ? "true" : undefined}
-                    className={`h-2 shrink-0 rounded-full transition-all duration-300 ${focusRing} ${i === pageIndex
-                      ? "w-6 bg-[#1F6B63]"
-                      : "w-2 bg-[#E3D2AC] hover:bg-[#1F6B63]/40"
-                      }`}
+            {selectedCategory?.image ? (
+              <img
+                src={selectedCategory.image}
+                alt={
+                  selectedCategory.imageAlt ??
+                  `${selectedCategory.title} at Epsom Wellness & Longevity`
+                }
+                className="absolute inset-0 h-full w-full object-cover"
+                loading="eager"
+              />
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center text-[#80694A]">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="h-7 w-7"
+                >
+                  <rect
+                    x="3"
+                    y="4"
+                    width="18"
+                    height="16"
+                    rx="2"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
                   />
-                ))}
+                  <circle
+                    cx="9"
+                    cy="10"
+                    r="2"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                  />
+                  <path
+                    d="m5 18 5-5 3 3 2-2 4 4"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span className="text-xs font-semibold">
+                  Add image path in menu.raw.json
+                </span>
               </div>
-            </div>
-            <p className="text-xs text-[#7D6A52] tabular-nums">
-              Page {pageIndex + 1} of {pageCount}
-            </p>
+            )}
           </div>
 
-          <button
-            type="button"
-            className={`flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full ${goldButton} disabled:opacity-30 disabled:pointer-events-none ${focusRing}`}
-            aria-label="Next page"
-            disabled={pageIndex >= pageCount - 1}
-            onClick={() => scrollToPage(pageIndex + 1)}
+          <div className="min-w-0 text-center sm:text-left">
+            <h1 className="font-display text-3xl leading-tight text-[#2A2118] sm:text-4xl">
+              {selectedCategory?.title}
+            </h1>
+
+            {selectedCategory?.description ? (
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-[#79664E] sm:text-[15px]">
+                {selectedCategory.description}
+              </p>
+            ) : null}
+
+            <p className="mt-3 text-xs font-semibold tracking-wide text-[#A16F37]">
+              {isSalon
+                ? `${allSalonWomenCount + allSalonMenCount} services`
+                : `${countServices(selectedCategory?.groups ?? [])} treatments`}
+            </p>
+          </div>
+        </section>
+
+        {/* Separate Women and Men sections within Salon */}
+        {isSalon ? (
+          <nav
+            aria-label="Salon audience"
+            className="mx-auto mt-7 flex max-w-xl justify-center gap-2 border-b border-[#E4D6BF] pb-3"
           >
-            <i className="fa-solid fa-chevron-right text-sm" aria-hidden="true" />
-          </button>
-        </div>
-      ) : null}
+            {[
+              {
+                id: "women" as const,
+                label: "Women",
+                count: allSalonWomenCount,
+              },
+              {
+                id: "men" as const,
+                label: "Men",
+                count: allSalonMenCount,
+              },
+            ].map((audience) => {
+              const active = salonAudience === audience.id;
 
-      {/* Booking footer */}
-      <div className="mt-14 sm:mt-16 w-full min-w-0 rounded-3xl border border-[#E3D2AC] bg-[#F3E6C4]/60 px-5 py-8 sm:px-10 sm:py-10 text-center">
-        <p className="font-display text-xl sm:text-2xl text-[#2A2118]">Ready to book?</p>
-        <p className="mt-2 text-sm sm:text-base text-[#7D6A52]">Call us and we&apos;ll find a time that suits you.</p>
+              return (
+                <button
+                  key={audience.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setSalonAudience(audience.id);
+                    setSearchQuery("");
+                    setOpenGroupId(null);
+                    setOpenEntryId(null);
+                  }}
+                  className={`min-w-32 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all duration-300 ${active
+                    ? "border-[#D39645] bg-[#D39645] text-[#2A2118] shadow-[0_5px_14px_rgba(211,150,69,0.20)] hover:bg-[#F5B64E]"
+                    : "border-[#E3D5BE] bg-[#FFF8EC] text-[#5B4937] hover:border-[#D39645] hover:bg-[#D39645] hover:text-[#2A2118]"
+                    }`}
+                >
+                  {audience.label}
+                  <span className="ml-2 text-[11px] opacity-75">
+                    {audience.count}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
+        ) : null}
 
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          {phones.map((phone) => (
-            <a
-              key={phone}
-              href={`tel:${phone}`}
-              className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold ${goldButton} ${focusRing}`}
-            >
-              <i className="fa-solid fa-phone text-xs" aria-hidden="true" />
-              {formatPhoneDisplay(phone)}
-            </a>
-          ))}
-        </div>
+        {/* Expandable treatment groups */}
+        <section className="mx-auto mt-7 max-w-4xl" aria-live="polite">
+          {searchQuery ? (
+            <p className="mb-3 text-center text-xs text-[#8D7557]">
+              {visibleServiceCount} matching{" "}
+              {visibleServiceCount === 1 ? "service" : "services"}
+            </p>
+          ) : null}
 
-        <p className="mx-auto mt-6 w-full max-w-full min-w-0 px-1 text-center text-sm text-[#7D6A52] [overflow-wrap:anywhere]">
-          or visit{" "}
-          <a
-            href={siteConfig.domain}
-            className="inline-block max-w-full font-medium text-[#1F6B63] hover:underline underline-offset-4 [overflow-wrap:anywhere] break-words"
-          >
-            {domain}
-          </a>
-        </p>
+          {visibleGroups.length > 0 ? (
+            <div className="divide-y divide-[#E3D5BE] border-t border-[#E3D5BE]">
+              {visibleGroups.map((group) => {
+                const isOpen = openGroupId === group.id;
+                const detailsId = `menu-group-${categoryId}-${group.id.replace(
+                  /[^a-zA-Z0-9_-]/g,
+                  "-"
+                )}`;
+
+                return (
+                  <article key={group.id}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={detailsId}
+                      onClick={() => toggleGroup(group.id)}
+                      className="group flex min-h-[58px] w-full items-center gap-4 py-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D39645]/60 sm:min-h-[64px]"
+                    >
+                      <span className="min-w-0 flex-1 font-display text-base text-[#4A392A] sm:text-lg">
+                        {group.groupTitle}
+                      </span>
+                      <span className="shrink-0 text-[11px] font-medium tabular-nums text-[#8F795D]">
+                        {group.entries.length}
+                      </span>
+                      <span
+                        className={`grid h-7 w-7 shrink-0 place-items-center rounded-full transition-colors duration-300 ${isOpen
+                          ? "bg-[#D39645] text-[#2A2118] shadow-[0_4px_10px_rgba(211,150,69,0.22)]"
+                          : "bg-transparent text-[#806A50] group-hover:bg-[#F3E6C4] group-hover:text-[#2A2118]"
+                          }`}
+                        aria-hidden="true"
+                      >
+                        <svg
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          className={`menu-chevron h-4 w-4 ${isOpen ? "rotate-45" : ""
+                            }`}
+                        >
+                          <path
+                            d="M10 4v12M4 10h12"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </span>
+                    </button>
+
+                    {/* A card grid appears directly under the expanded group. */}
+                    <div
+                      id={detailsId}
+                      className="menu-accordion-content"
+                      data-open={isOpen}
+                      aria-hidden={!isOpen}
+                    >
+                      <div className="menu-accordion-inner">
+                        <div className="rounded-2xl border border-[#E6D8C0] bg-[#F3E6C4]/55 p-3 sm:p-4">
+                          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            {group.entries.map((entry, entryIndex) => {
+                              const durations = splitDurations(entry.duration);
+                              const entryId = `${categoryId}-${group.id}-${entryIndex}`;
+                              const isEntryOpen = openEntryId === entryId;
+                              const entryDetailsId = `service-details-${entryId.replace(
+                                /[^a-zA-Z0-9_-]/g,
+                                "-"
+                              )}`;
+
+                              return (
+                                <article
+                                  key={`${entry.name}-${entryIndex}`}
+                                  className="min-w-0 overflow-hidden rounded-xl border border-[#E8DCC8] bg-[#FFF8EC] shadow-[0_5px_16px_rgba(42,33,24,0.045)] transition duration-300 hover:border-[#D39645]/70 hover:shadow-[0_10px_24px_rgba(42,33,24,0.08)]"
+                                >
+                                  {/* Second dropdown: expand an individual service. */}
+                                  <button
+                                    type="button"
+                                    aria-expanded={isEntryOpen}
+                                    aria-controls={entryDetailsId}
+                                    onClick={() =>
+                                      setOpenEntryId((current) =>
+                                        current === entryId ? null : entryId
+                                      )
+                                    }
+                                    className="group flex w-full items-center gap-3 p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D39645]/60 sm:p-5"
+                                  >
+                                    <span className="min-w-0 flex-1 font-display text-base leading-6 text-[#2A2118] sm:text-lg">
+                                      {entry.name}
+                                    </span>
+
+                                    {durations.length > 0 ? (
+                                      <span className="hidden shrink-0 text-[10px] font-medium text-[#80694A] sm:inline">
+                                        {durations.length === 1
+                                          ? durations[0]
+                                          : `${durations.length} durations`}
+                                      </span>
+                                    ) : null}
+
+                                    <span
+                                      className={`grid h-7 w-7 shrink-0 place-items-center rounded-full transition-colors duration-300 ${isEntryOpen
+                                        ? "bg-[#D39645] text-[#2A2118] shadow-[0_4px_10px_rgba(211,150,69,0.22)]"
+                                        : "bg-[#F3E6C4] text-[#80694A] group-hover:bg-[#D39645] group-hover:text-[#2A2118]"
+                                        }`}
+                                      aria-hidden="true"
+                                    >
+                                      <svg
+                                        viewBox="0 0 20 20"
+                                        fill="none"
+                                        className={`menu-service-chevron h-4 w-4 ${isEntryOpen ? "rotate-45" : ""
+                                          }`}
+                                      >
+                                        <path
+                                          d="M10 4v12M4 10h12"
+                                          stroke="currentColor"
+                                          strokeWidth="1.5"
+                                          strokeLinecap="round"
+                                        />
+                                      </svg>
+                                    </span>
+                                  </button>
+
+                                  <div
+                                    id={entryDetailsId}
+                                    className="menu-service-content"
+                                    data-open={isEntryOpen}
+                                    aria-hidden={!isEntryOpen}
+                                  >
+                                    <div className="menu-service-inner">
+                                      <div className="border-t border-[#E8DCC8] px-4 pb-4 pt-3 sm:px-5 sm:pb-5">
+                                        {entry.description ? (
+                                          <p className="text-xs leading-6 text-[#79664E] sm:text-sm sm:leading-7">
+                                            {entry.description}
+                                          </p>
+                                        ) : (
+                                          <p className="text-xs leading-6 text-[#79664E] sm:text-sm">
+                                            Contact our team for more information about this service.
+                                          </p>
+                                        )}
+
+                                        {durations.length > 0 ? (
+                                          <div className="mt-3 flex flex-wrap gap-1.5">
+                                            {durations.map((duration) => (
+                                              <span
+                                                key={duration}
+                                                className="rounded-full bg-[#F3E6C4] px-2.5 py-1 text-[10px] font-semibold text-[#80694A]"
+                                              >
+                                                {duration}
+                                              </span>
+                                            ))}
+                                          </div>
+                                        ) : null}
+                                      </div>
+                                    </div>
+                                  </div>
+                                </article>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="border-y border-[#E3D5BE] px-5 py-10 text-center">
+              <p className="font-display text-lg text-[#4A392A]">
+                No matching services found
+              </p>
+              <p className="mt-2 text-xs text-[#8D7557]">
+                Try another search or clear the search field.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="mt-4 rounded-full border border-[#D39645] bg-[#D39645] px-5 py-2 text-xs font-semibold text-[#2A2118] shadow-[0_5px_14px_rgba(211,150,69,0.20)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F5B64E] hover:bg-[#F5B64E] hover:shadow-[0_8px_18px_rgba(211,150,69,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D39645]/50"
+              >
+                Clear search
+              </button>
+            </div>
+          )}
+        </section>
       </div>
-    </div>
+
+    </main>
   );
 }

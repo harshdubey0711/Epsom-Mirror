@@ -4,9 +4,10 @@ import { ResponsiveHeroImage } from "@/components/ResponsiveHeroImage";
 import { BookButton } from "@/components/BookButton";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ServiceBreadcrumbs } from "@/components/ServiceBreadcrumbs";
-import { TreatmentLink } from "@/components/TreatmentLink";
+import { ServiceCard } from "@/components/ServiceCard";
 import { buildMetadata } from "@/lib/metadata";
 import services from "@/content/services";
+import serviceCardImages from "@/content/serviceCardImages";
 import ServiceBenefits from "@/components/ServiceBenefits";
 import RightForYouSection from "@/components/RightForYouSection";
 import { FaqSection } from "@/components/FaqSection";
@@ -23,6 +24,30 @@ import {
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+/*
+ * ============================================================
+ * SERVICE CARD IMAGE RESOLVER
+ * Order: manual override -> treatment.image -> service page featureImage.
+ * Returns null when no existing asset is mapped (card shows a
+ * brand-tinted fallback instead of a made-up path).
+ * ============================================================
+ */
+
+function resolveServiceCardImage(
+  treatment: { slug: string; image?: string },
+): string | null {
+  const override = serviceCardImages[treatment.slug];
+  if (override) return override;
+
+  if (treatment.image) return treatment.image;
+
+  const service = services[treatment.slug as keyof typeof services] as
+    | { featureImage?: string }
+    | undefined;
+
+  return service?.featureImage ?? null;
+}
 
 /*
  * ============================================================
@@ -220,40 +245,26 @@ export default async function Page({ params }: Props) {
         )}
 
         {/* ==================================================
-            OUR SERVICES
+            OUR SERVICES  (image-based cards)
           ================================================== */}
 
         <section className="py-20 px-4">
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="section-heading">Our Services</h2>
             </div>
 
-            <ul className="mt-10 grid sm:grid-cols-2 gap-4 list-none p-0">
+            <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 list-none p-0">
               {category.treatments.map((treatment, index) => (
                 <li key={`${treatment.slug}-${index}`}>
-                  <TreatmentLink
+                  <ServiceCard
+                    name={treatment.name}
                     treatmentSlug={treatment.slug}
                     categorySlug={category.slug}
-                    className="glass-card-hover p-5 block text-epsom-ink hover:text-epsom-maroon transition-colors"
-                  >
-                    <h3 className="font-medium">{treatment.name}</h3>
-
-                    {treatment.description && (
-                      <p className="text-epsom-muted text-sm mt-2 leading-relaxed">
-                        {treatment.description}
-                      </p>
+                    image={resolveServiceCardImage(
+                      treatment as { slug: string; image?: string },
                     )}
-
-                    {treatment.bestSuitedFor && (
-                      <p className="text-epsom-muted text-sm mt-3">
-                        <span className="font-medium text-epsom-ink">
-                          Best suited for:
-                        </span>{" "}
-                        {treatment.bestSuitedFor}
-                      </p>
-                    )}
-                  </TreatmentLink>
+                  />
                 </li>
               ))}
             </ul>
@@ -276,15 +287,13 @@ export default async function Page({ params }: Props) {
                   <li
                     key={item}
                     className={`flex gap-4 py-5 border-b border-epsom-crystal/35
-                      ${
-                        i >= whyEpsomWellness.length - 2
-                          ? "sm:border-b-0"
-                          : ""
+                      ${i >= whyEpsomWellness.length - 2
+                        ? "sm:border-b-0"
+                        : ""
                       }
-                      ${
-                        i === whyEpsomWellness.length - 1
-                          ? "border-b-0"
-                          : ""
+                      ${i === whyEpsomWellness.length - 1
+                        ? "border-b-0"
+                        : ""
                       }`}
                   >
                     <span
@@ -348,32 +357,29 @@ export default async function Page({ params }: Props) {
             PERSONALISED APPROACH
           ================================================== */}
 
-       {/* ==================================================
-    PERSONALISED APPROACH
-================================================== */}
-{personalisedApproach && (
-  <section className="py-20 px-4">
-    <div className="max-w-5xl mx-auto">
-      <div className="max-w-3xl mx-auto text-center">
-        <h2 className="section-heading mb-8">
-          Your Skin & Hair,
-          <span className="block">Your Treatment Plan</span>
-        </h2>
+        {personalisedApproach && (
+          <section className="py-20 px-4">
+            <div className="max-w-5xl mx-auto">
+              <div className="max-w-3xl mx-auto text-center">
+                <h2 className="section-heading mb-8">
+                  Your Skin & Hair,
+                  <span className="block">Your Treatment Plan</span>
+                </h2>
 
-        <div className="space-y-6">
-          {personalisedApproach.paragraphs?.map((paragraph: string) => (
-            <p
-              key={paragraph}
-              className="text-epsom-muted leading-relaxed text-center"
-            >
-              {paragraph}
-            </p>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-)}  
+                <div className="space-y-6">
+                  {personalisedApproach.paragraphs?.map((paragraph: string) => (
+                    <p
+                      key={paragraph}
+                      className="text-epsom-muted leading-relaxed text-center"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* ==================================================
             FAQ

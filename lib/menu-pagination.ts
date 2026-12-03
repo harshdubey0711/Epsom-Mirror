@@ -1,44 +1,40 @@
-import { MENU_PLACEHOLDER_PRICE } from "@/content/menu";
-import type { MenuCategory, MenuFlatItem, MenuItemPage } from "@/lib/menu-types";
+import type { MenuCategory, MenuEntry } from "@/lib/menu-types";
 
 const PAGE_SIZE = 5;
+const MENU_PLACEHOLDER_PRICE = 0;
+
+export type MenuFlatItem = {
+  groupTitle: string;
+  title: string;
+  description: string;
+  durationMeta?: string;
+  price: number;
+  image?: string;
+  imageAlt?: string;
+};
+
+export type MenuItemPage = {
+  items: MenuFlatItem[];
+};
+
+function entriesForGroup(group: MenuCategory["groups"][number]): MenuEntry[] {
+  return group.treatments ?? group.services ?? [];
+}
 
 export function flattenMenuCategory(category: MenuCategory): MenuFlatItem[] {
   const list: MenuFlatItem[] = [];
-  let prefix = "";
 
-  for (const section of category.sections) {
-    if (section.h.charAt(0) === "§") {
-      prefix = `${section.h.slice(1)} · `;
-      continue;
-    }
-
-    const groupTitle = prefix + section.h;
-
-    if (section.x) {
-      for (const row of section.x) {
-        const [title, description, durationMeta] = row;
-        list.push({
-          groupTitle,
-          title,
-          description: description ?? "",
-          durationMeta: durationMeta || undefined,
-          price: MENU_PLACEHOLDER_PRICE,
-        });
-      }
-      continue;
-    }
-
-    if (section.n) {
-      for (const row of section.n) {
-        const [title, note] = row;
-        list.push({
-          groupTitle,
-          title,
-          description: note ?? "",
-          price: MENU_PLACEHOLDER_PRICE,
-        });
-      }
+  for (const group of category.groups) {
+    for (const entry of entriesForGroup(group)) {
+      list.push({
+        groupTitle: group.groupTitle,
+        title: entry.name,
+        description: entry.description ?? "",
+        durationMeta: entry.duration,
+        price: entry.price ?? MENU_PLACEHOLDER_PRICE,
+        image: entry.image ?? group.image,
+        imageAlt: entry.imageAlt ?? group.imageAlt,
+      });
     }
   }
 

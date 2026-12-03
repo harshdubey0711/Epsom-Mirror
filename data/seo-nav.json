@@ -548,6 +548,20 @@
       "label": "New Location",
       "address": "Our Andheri center brings premium recovery, IV therapy, and aesthetic treatments closer to you in western Mumbai.",
       "mapsUrl": "https://maps.google.com/?q=Epsom+Cryo+Spa+Andheri"
+    },
+    {
+      "slug": "colaba",
+      "name": "Colaba",
+      "label": "New Location",
+      "address": "First Floor, Kamal Mansion, 4/27, Arthur Bunder Road, near Radio Club, Apollo Bandar, Colaba, Mumbai, Maharashtra 400005",
+      "mapsUrl": "https://maps.google.com/?q=Epsom+Wellness+Colaba"
+    },
+    {
+      "slug": "powai",
+      "name": "Powai",
+      "label": "New Location",
+      "address": "3rd Floor, Powai Plaza, Unit 401, Central Avenue, opposite Nirvana Park, Hiranandani Gardens, Sainath Nagar, Powai, Mumbai, Maharashtra 400076",
+      "mapsUrl": "https://maps.google.com/?q=Epsom+Wellness+Powai"
     }
   ],
   "footerServices": [
@@ -567,10 +581,7 @@
       "label": "Skin & Hair Rejuvenation",
       "href": "skin-hair-rejuvenation/"
     }
-    
-  ] , 
-  
-
+  ],
   "popularSearches": [
     {
       "label": "Cryotherapy",
@@ -621,10 +632,4 @@
       "href": "skin-hair-rejuvenation/"
     }
   ]
-
-  
 }
-
- 
-
- 

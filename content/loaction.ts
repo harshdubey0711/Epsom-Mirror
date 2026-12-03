@@ -335,4 +335,189 @@ export const locationPageContent: Record<string, LocationPageContent> = {
       description: ctaDescription,
     },
   },
+
+  colaba: {
+    meta: {
+      title: "Wellness Clinic & HBOT Therapy in Colaba | Epsom Wellness",
+      description:
+        "Visit Epsom Wellness in Colaba for advanced wellness and recovery therapies. Explore HBOT, IV Drip treatments, Red Light Therapy and premium wellness experiences.",
+    },
+    hero: {
+      title: "Advanced Wellness Clinic in Colaba for Longevity & Recovery",
+      subtitle: heroSubtitle,
+      imageDesktop: "/assets/images/epsom-final-images/about-banner-pc.webp",
+      imageMobile: "/assets/images/epsom-final-images/contact-banner-mobile.webp",
+      imageAlt: "Epsom Wellness clinic in Colaba, Mumbai",
+    },
+    // TODO: replace with the real Colaba number
+    contact: {
+      phone: "",
+      whatsappUrl: "https://wa.me/919004056251",
+    },
+    intro: {
+      heading: "Welcome to Epsom Wellness Colaba.",
+      paragraphs: [
+        "Welcome to Epsom Wellness Colaba. Located at Kamal Mansion on Arthur Bunder Road, near the iconic Radio Club, our wellness destination offers a premium space for recovery, relaxation and advanced wellness therapies. Conveniently positioned in Apollo Bandar, our clinic serves residents and visitors from Colaba, Cuffe Parade, Fort and surrounding South Mumbai neighbourhoods.",
+        "Whether you are looking to support physical recovery, improve your wellness routine or experience advanced non-invasive wellness therapies, our specialized treatments offer a personalized approach to self-care. Discover a premium wellness experience in the heart of Colaba.",
+      ],
+    },
+    therapies: {
+      heading: "Our Premium Wellness & Recovery Therapies in Colaba",
+      items: [
+        {
+          name: "HBOT",
+          description:
+            "Explore Hyperbaric Oxygen Therapy, which involves breathing oxygen in a pressurized chamber. Discover this advanced wellness therapy as part of a professionally guided recovery and wellness routine.",
+        },
+        ivDrip,
+        redLight,
+        saltSauna,
+      ],
+    },
+    findUs: {
+      heading: "How to Find Epsom Wellness Colaba",
+      address:
+        "First Floor, Kamal Mansion, 4/27, Arthur Bunder Road, near Radio Club, Apollo Bandar, Colaba, Mumbai, Maharashtra 400005",
+      directions: [
+        {
+          title: "From Radio Club",
+          text: "Our clinic is located at Kamal Mansion on Arthur Bunder Road, close to the Radio Club in Apollo Bandar.",
+        },
+        {
+          title: "From Cuffe Parade and Fort",
+          text: "Reach our Colaba location via Arthur Bunder Road from Cuffe Parade, Fort and other nearby South Mumbai neighbourhoods.",
+        },
+      ],
+      parking:
+        "Please contact our team before visiting to confirm parking availability near the premises.",
+    },
+    reviews: {
+      items: [],
+    },
+    faq: {
+      heading: "Epsom Wellness Colaba: FAQs",
+      items: [
+        {
+          question: "Where is Epsom Wellness located in Colaba?",
+          answer:
+            "Epsom Wellness is located on the First Floor, Kamal Mansion, 4/27, Arthur Bunder Road, near Radio Club, Apollo Bandar, Colaba, Mumbai, Maharashtra 400005.",
+        },
+        {
+          question: "What wellness therapies are available at the Colaba center?",
+          answer:
+            "Our listed wellness therapies include Hyperbaric Oxygen Therapy (HBOT), IV Drip treatments, Red Light Therapy and Salt Sauna. Contact our team to confirm current availability.",
+        },
+        {
+          question: "Do I need to book an appointment before visiting?",
+          answer:
+            "We recommend contacting our team in advance to check therapy availability and schedule your preferred appointment.",
+        },
+        {
+          question: "Does Epsom Wellness Colaba serve clients from Cuffe Parade and Fort?",
+          answer:
+            "Yes, our Colaba location is conveniently situated in Apollo Bandar and can be accessed from nearby areas including Cuffe Parade, Fort and surrounding South Mumbai neighbourhoods.",
+        },
+      ],
+    },
+    visit: {
+      heading: "Epsom Wellness Colaba",
+    },
+    cta: {
+      heading: "Start Your Wellness Journey at Epsom Colaba",
+      description: ctaDescription,
+    },
+  },
+
+  powai: {
+    meta: {
+      title: "Wellness Clinic & HBOT Therapy in Powai | Epsom Wellness",
+      description:
+        "Visit Epsom Wellness in Powai for advanced wellness and recovery therapies. Explore HBOT, IV Drip treatments, Red Light Therapy and premium wellness experiences.",
+    },
+    hero: {
+      title: "Advanced Wellness Clinic in Powai for Longevity & Recovery",
+      subtitle: heroSubtitle,
+      imageDesktop: "/assets/images/epsom-final-images/about-banner-pc.webp",
+      imageMobile: "/assets/images/epsom-final-images/contact-banner-mobile.webp",
+      imageAlt: "Epsom Wellness clinic in Powai, Mumbai",
+    },
+    // TODO: replace with the real Powai number
+    contact: {
+      phone: "",
+      whatsappUrl: "https://wa.me/919004056251",
+    },
+    intro: {
+      heading: "Welcome to Epsom Wellness Powai.",
+      paragraphs: [
+        "Welcome to Epsom Wellness Powai. Located on the third floor of Powai Plaza, opposite Nirvana Park in Hiranandani Gardens, our premium wellness destination offers a dedicated space for advanced recovery, relaxation and wellness therapies. Our convenient location serves residents and professionals from Hiranandani Gardens, Chandivali, Saki Naka, Vikhroli and surrounding Powai neighbourhoods.",
+        "Whether you are looking to support physical recovery, maintain an active lifestyle or enhance your wellness routine, our specialized therapies offer a personalized approach to self-care. Experience advanced wellness services in one of Mumbai's prominent residential and commercial neighbourhoods.",
+      ],
+    },
+    therapies: {
+      heading: "Our Premium Wellness & Recovery Therapies in Powai",
+      items: [
+        {
+          name: "HBOT",
+          description:
+            "Explore Hyperbaric Oxygen Therapy, which involves breathing oxygen in a pressurized chamber. Discover this advanced wellness therapy as part of a professionally guided recovery and wellness routine.",
+        },
+        ivDrip,
+        redLight,
+        saltSauna,
+      ],
+    },
+    findUs: {
+      heading: "How to Find Epsom Wellness Powai",
+      address:
+        "3rd Floor, Powai Plaza, Unit 401, Central Avenue, opposite Nirvana Park, Hiranandani Gardens, Sainath Nagar, Powai, Mumbai, Maharashtra 400076",
+      directions: [
+        {
+          title: "From Nirvana Park",
+          text: "Our clinic is located inside Powai Plaza on Central Avenue, directly opposite Nirvana Park in Hiranandani Gardens.",
+        },
+        {
+          title: "From Chandivali and Vikhroli",
+          text: "Reach our Powai location through the Central Avenue and Hiranandani Gardens road network from Chandivali, Vikhroli and nearby neighbourhoods.",
+        },
+      ],
+      parking:
+        "Please contact our team before visiting to confirm parking availability at Powai Plaza.",
+    },
+    reviews: {
+      items: [],
+    },
+    faq: {
+      heading: "Epsom Wellness Powai: FAQs",
+      items: [
+        {
+          question: "Where is Epsom Wellness located in Powai?",
+          answer:
+            "Epsom Wellness is located on the 3rd Floor, Powai Plaza, Unit 401, Central Avenue, opposite Nirvana Park, Hiranandani Gardens, Sainath Nagar, Powai, Mumbai, Maharashtra 400076.",
+        },
+        {
+          question: "What wellness therapies are available at the Powai center?",
+          answer:
+            "Our listed wellness therapies include Hyperbaric Oxygen Therapy (HBOT), IV Drip treatments, Red Light Therapy and Salt Sauna. Contact our team to confirm current availability.",
+        },
+        {
+          question: "Do I need to book an appointment before visiting?",
+          answer:
+            "We recommend contacting our team in advance to check therapy availability and schedule your preferred appointment.",
+        },
+        {
+          question: "Does Epsom Wellness Powai serve clients from Hiranandani Gardens and Chandivali?",
+          answer:
+            "Yes, our Powai location is situated in Hiranandani Gardens and is accessible from nearby neighbourhoods including Chandivali, Vikhroli and Saki Naka.",
+        },
+      ],
+    },
+    visit: {
+      heading: "Epsom Wellness Powai",
+    },
+    cta: {
+      heading: "Start Your Wellness Journey at Epsom Powai",
+      description: ctaDescription,
+    },
+  },
+
 };

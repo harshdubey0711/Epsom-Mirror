@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const loc of seoNav.locations) {
     entries.push({
-      url: `${SITE_URL}/locations/${loc.slug}/`,
+      url: `${SITE_URL}/${loc.slug}/`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.75,

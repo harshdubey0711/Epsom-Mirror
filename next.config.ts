@@ -150,6 +150,16 @@ const nextConfig: NextConfig = {
         destination: "/andheri/",
         permanent: true,
       },
+      {
+        source: "/locations/colaba/",
+        destination: "/colaba/",
+        permanent: true,
+      },
+      {
+        source: "/locations/powai/",
+        destination: "/powai/",
+        permanent: true,
+      },
     ];
   },
 
@@ -168,6 +178,14 @@ const nextConfig: NextConfig = {
           source: "/andheri",
           destination: "/locations/andheri",
         },
+        {
+          source: "/colaba",
+          destination: "/locations/colaba",
+        },
+        {
+          source: "/powai",
+          destination: "/locations/powai",
+        },
       ],
       afterFiles: [],
       fallback: [],
@@ -176,4 +194,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-

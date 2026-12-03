@@ -2,7 +2,7 @@ import Image from "next/image";
 import { BookButton } from "@/components/BookButton";
 import { FaqSection } from "@/components/FaqSection";
 import { TherapyAccordion } from "@/components/TherapyAccordion";
-import { whatsappChatUrl } from "@/lib/site";
+import { siteConfig, whatsappChatUrl } from "@/lib/site";
 import type { SiteLocation, LocationPageContent } from "@/lib/types";
 
 type LocationPageProps = {
@@ -12,6 +12,7 @@ type LocationPageProps = {
 
 export function LocationPage({ location, content }: LocationPageProps) {
   const { hero, contact } = content;
+  const phone = contact.phone || siteConfig.contact.phones[0];
 
   const mapSrc =
     content.visit.mapEmbedUrl ||
@@ -147,6 +148,7 @@ export function LocationPage({ location, content }: LocationPageProps) {
 </section>
 
       {/* REVIEWS */}
+      {content.reviews.items.length > 0 ? (
       <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
           <h2 className="section-heading text-center mb-10">Client Reviews</h2>
@@ -168,6 +170,7 @@ export function LocationPage({ location, content }: LocationPageProps) {
           </div>
         </div>
       </section>
+      ) : null}
 
       {/* FAQ (shared site FAQ component) */}
       <FaqSection items={content.faq.items} title={content.faq.heading} />
@@ -198,7 +201,7 @@ export function LocationPage({ location, content }: LocationPageProps) {
                 >
                   Get Directions
                 </a>
-                <a href={`tel:${contact.phone}`} className="btn-outline">
+                <a href={`tel:${phone}`} className="btn-outline">
                   Call Us
                 </a>
               </div>
