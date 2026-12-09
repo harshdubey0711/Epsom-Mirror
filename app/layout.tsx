@@ -17,6 +17,7 @@ const poppins = Poppins({
   display: "swap",
 });
 
+
 const tenor = Tenor_Sans({
   subsets: ["latin"],
   weight: "400",

@@ -349,10 +349,9 @@ export const locationPageContent: Record<string, LocationPageContent> = {
       imageMobile: "/assets/images/epsom-final-images/contact-banner-mobile.webp",
       imageAlt: "Epsom Wellness clinic in Colaba, Mumbai",
     },
-    // TODO: replace with the real Colaba number
     contact: {
-      phone: "",
-      whatsappUrl: "https://wa.me/919004056251",
+      phone: "+917718810583",
+      whatsappUrl: "https://wa.me/917718810583",
     },
     intro: {
       heading: "Welcome to Epsom Wellness Colaba.",

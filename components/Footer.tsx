@@ -1,8 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { normalizeHref, seoNav, siteConfig } from "@/lib/site";
 
 export function Footer() {
+  const pathname = usePathname();
+  const isColaba = pathname === "/colaba" || pathname === "/colaba/";
+
   return (
     <footer className="salt-texture bg-epsom-soft border-t border-epsom-crystal pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -23,13 +29,21 @@ export function Footer() {
               self-care.
             </p>
             <p className="text-epsom-muted text-sm mt-4">
-              <a href="tel:+919867670764" className="hover:text-epsom-maroon">
-                +91 9867670764
-              </a>
-              <br />
-              <a href="tel:+919867670762" className="hover:text-epsom-maroon">
-                +91 9867670762
-              </a>
+              {isColaba ? (
+                <a href="tel:+917718810583" className="hover:text-epsom-maroon">
+                  +91 7718810583
+                </a>
+              ) : (
+                <>
+                  <a href="tel:+919867670764" className="hover:text-epsom-maroon">
+                    +91 9867670764
+                  </a>
+                  <br />
+                  <a href="tel:+919867670762" className="hover:text-epsom-maroon">
+                    +91 9867670762
+                  </a>
+                </>
+              )}
             </p>
             <a href={`mailto:${siteConfig.contact.email}`} className="text-epsom-maroon text-sm hover:underline">
               {siteConfig.contact.email}

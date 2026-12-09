@@ -13,6 +13,9 @@ type LocationPageProps = {
 export function LocationPage({ location, content }: LocationPageProps) {
   const { hero, contact } = content;
   const phone = contact.phone || siteConfig.contact.phones[0];
+  const whatsappHref = contact.whatsappUrl
+    ? `${contact.whatsappUrl}${contact.whatsappUrl.includes("?") ? "&" : "?"}text=${encodeURIComponent(siteConfig.whatsapp.defaultMessage)}`
+    : whatsappChatUrl();
 
   const mapSrc =
     content.visit.mapEmbedUrl ||
@@ -57,7 +60,7 @@ export function LocationPage({ location, content }: LocationPageProps) {
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
             <BookButton>Book an Appointment</BookButton>
             <a
-              href={whatsappChatUrl()}
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-outline"
@@ -231,7 +234,7 @@ export function LocationPage({ location, content }: LocationPageProps) {
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
             <BookButton>Book an Appointment</BookButton>
             <a
-              href={whatsappChatUrl()}
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-outline"

@@ -7,8 +7,8 @@ export const seoNav = seoNavJson as unknown as SeoNav;
 export const siteConfig = siteConfigJson as SiteConfig;
 export const SITE_URL = siteConfig.domain;
 
-export function whatsappChatUrl(): string {
-  return `https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent(
+export function whatsappChatUrl(number = siteConfig.whatsapp.number): string {
+  return `https://wa.me/${number}?text=${encodeURIComponent(
     siteConfig.whatsapp.defaultMessage
   )}`;
 }

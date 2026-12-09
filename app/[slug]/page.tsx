@@ -34,11 +34,25 @@ type Props = {
  * ============================================================
  */
 
+const CATEGORY_CARD_IMAGES = new Set([
+  "weight-loss-management",
+  "skin-hair-rejuvenation",
+]);
+
 function resolveServiceCardImage(
-  treatment: { slug: string; image?: string },
+  treatment: { slug: string; image?: string; featureImage?: string },
+  categorySlug?: string,
 ): string | null {
   const override = serviceCardImages[treatment.slug];
   if (override) return override;
+
+  if (
+    categorySlug &&
+    CATEGORY_CARD_IMAGES.has(categorySlug) &&
+    treatment.featureImage
+  ) {
+    return treatment.featureImage;
+  }
 
   if (treatment.image) return treatment.image;
 
@@ -46,7 +60,7 @@ function resolveServiceCardImage(
     | { featureImage?: string }
     | undefined;
 
-  return service?.featureImage ?? null;
+  return service?.featureImage ?? treatment.featureImage ?? null;
 }
 
 /*
@@ -262,7 +276,12 @@ export default async function Page({ params }: Props) {
                     treatmentSlug={treatment.slug}
                     categorySlug={category.slug}
                     image={resolveServiceCardImage(
-                      treatment as { slug: string; image?: string },
+                      treatment as {
+                        slug: string;
+                        image?: string;
+                        featureImage?: string;
+                      },
+                      category.slug,
                     )}
                   />
                 </li>

@@ -1,10 +1,15 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { siteConfig, whatsappChatUrl } from "@/lib/site";
 
 export function StickyCta() {
-  const waUrl = whatsappChatUrl();
-  const phone = siteConfig.contact.phones[1] || siteConfig.contact.phones[0];
+  const pathname = usePathname();
+  const isColaba = pathname === "/colaba" || pathname === "/colaba/";
+  const waUrl = whatsappChatUrl(isColaba ? "917718810583" : siteConfig.whatsapp.number);
+  const phone = isColaba
+    ? "+917718810583"
+    : siteConfig.contact.phones[1] || siteConfig.contact.phones[0];
 
   return (
     <div className="sticky-cta" aria-label="Quick actions">

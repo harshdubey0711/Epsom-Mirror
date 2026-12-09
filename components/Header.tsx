@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { TreatmentLink } from "@/components/TreatmentLink";
-import { seoNav, whatsappChatUrl } from "@/lib/site";
+import { seoNav, siteConfig, whatsappChatUrl } from "@/lib/site";
 
 export function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
@@ -13,6 +14,8 @@ export function Header() {
   const [mobileServices, setMobileServices] = useState(false);
   const [mobileLocs, setMobileLocs] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const isColaba = pathname === "/colaba" || pathname === "/colaba/";
 
   useEffect(() => {
     const onScroll = () => {
@@ -37,18 +40,26 @@ export function Header() {
       <div className="bg-epsom-teal text-white text-xs sm:text-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2 py-2">
           <div className="flex flex-wrap items-center gap-4">
-            <a href="tel:+919867670764" className="hover:text-white/80 transition inline-flex items-center gap-2">
-              <i className="fa-solid fa-phone" aria-hidden="true" />
-              <span>+91 98676 70764</span>
-            </a>
-            <a
-              href="tel:+919867670762"
-
-              className="hover:text-white/80 transition hidden sm:inline-flex items-center gap-2"
-            >
-              <i className="fa-solid fa-phone" aria-hidden="true" />
-              <span>+91 98676 70762</span>
-            </a>
+            {isColaba ? (
+              <a href="tel:+917718810583" className="hover:text-white/80 transition inline-flex items-center gap-2">
+                <i className="fa-solid fa-phone" aria-hidden="true" />
+                <span>+91 77188 10583</span>
+              </a>
+            ) : (
+              <>
+                <a href="tel:+919867670764" className="hover:text-white/80 transition inline-flex items-center gap-2">
+                  <i className="fa-solid fa-phone" aria-hidden="true" />
+                  <span>+91 98676 70764</span>
+                </a>
+                <a
+                  href="tel:+919867670762"
+                  className="hover:text-white/80 transition hidden sm:inline-flex items-center gap-2"
+                >
+                  <i className="fa-solid fa-phone" aria-hidden="true" />
+                  <span>+91 98676 70762</span>
+                </a>
+              </>
+            )}
             <a
               href="mailto:info@epsomcryospa.com"
               className="hover:text-white/80 transition hidden md:inline-flex items-center gap-2"
@@ -59,7 +70,7 @@ export function Header() {
           </div>
           <div className="flex items-center gap-3">
             <a
-              href={whatsappChatUrl()}
+              href={whatsappChatUrl(isColaba ? "917718810583" : siteConfig.whatsapp.number)}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white/80 transition inline-flex items-center gap-2"

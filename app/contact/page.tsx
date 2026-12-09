@@ -15,8 +15,8 @@ export default function ContactPage() {
     <main className="bg-epsom-salt overflow-x-hidden">
       <section className="relative flex min-h-[50vh] items-center justify-center overflow-hidden sm:min-h-[60vh] md:min-h-[70vh]">
         <Image
-          src="/assets/images/epsom-final-images/contact-banner-pc.png"
-          alt="epsom wellness about us banner"
+          src="/assets/images/epsom-final-images/santacruz-banner-pc.webp"
+          alt="Epsom Wellness clinic in Santacruz"
           fill
           priority
           className="object-cover"
