@@ -3,7 +3,10 @@
   "tagline": "Mumbai's Premier Cryotherapy & Wellness Center",
   "domain": "https://www.epsomwellnessandlongevity.com",
   "contact": {
-    "phones": ["+919867670764", "+919867670762"],
+    "phones": [
+      "+919867670764",
+      "+919867670762"
+    ],
     "email": "info@epsomcryospa.com"
   },
   "locations": [
@@ -13,7 +16,7 @@
       "address": "Kamla Spaces, Shop no.6, S.V Road, VM Bhargav Rd, opp. Nabard society, Hasmukh Nagar, Santacruz (West), Mumbai, 400054",
       "mapsUrl": "https://maps.google.com/?q=Epsom+Cryo+Spa+Santacruz",
       "gmbUrl": "https://www.google.com/maps/search/?api=1&query=Epsom+Cryo+Spa+Santacruz+West",
-      "bookingUrl": "https://booking.epsomcryospa.com/santacruz"
+      "bookingUrl": "https://epsom-cryo-spa-and-aesthetic-santacruz.book.zodule.ai/"
     },
     {
       "id": "borivali",
@@ -21,7 +24,7 @@
       "address": "Borivali West, Mumbai",
       "mapsUrl": "https://maps.google.com/?q=Epsom+Cryo+Spa+Borivali",
       "gmbUrl": "https://www.google.com/maps/search/?api=1&query=Epsom+Cryo+Spa+Borivali+West",
-      "bookingUrl": "https://booking.epsomcryospa.com/borivali"
+      "bookingUrl": "https://epsom-wellness-and-longevity-borivali-west.book.zodule.ai/"
     },
     {
       "id": "andheri",
@@ -29,12 +32,12 @@
       "address": "Andheri West, Mumbai",
       "mapsUrl": "https://maps.google.com/?q=Epsom+Cryo+Spa+Andheri",
       "gmbUrl": "https://www.google.com/maps/search/?api=1&query=Epsom+Cryo+Spa+Andheri+West",
-      "bookingUrl": "https://booking.epsomcryospa.com/andheri"
+      "bookingUrl": "https://cryo-by-epsom-andheri-west.book.zodule.ai/services"
     },
     {
       "id": "colaba",
       "name": "Colaba",
-      "address": "First Floor, Kamal Mansion, 4/27, Arthur Bunder Road, near Radio Club, Apollo Bandar, Colaba, Mumbai, Maharashtra 400005",
+      "address": "2nd Floor, Kamal Mansion, 4/27, Arthur Bunder Road, near Radio Club, Apollo Bandar, Colaba, Mumbai, Maharashtra 400005",
       "mapsUrl": "https://maps.google.com/?q=Epsom+Wellness+Colaba",
       "gmbUrl": "https://www.google.com/maps/search/?api=1&query=Epsom+Wellness+Colaba",
       "bookingUrl": "https://booking.epsomcryospa.com/colaba"

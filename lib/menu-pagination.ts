@@ -13,6 +13,7 @@ export type MenuFlatItem = {
   imageAlt?: string;
 };
 
+
 export type MenuItemPage = {
   items: MenuFlatItem[];
 };

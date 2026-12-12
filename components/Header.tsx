@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { TreatmentLink } from "@/components/TreatmentLink";
-import { seoNav, siteConfig, whatsappChatUrl } from "@/lib/site";
+import { locationContactForPath, seoNav, whatsappChatUrl } from "@/lib/site";
 
 export function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
@@ -15,7 +15,7 @@ export function Header() {
   const [mobileLocs, setMobileLocs] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const isColaba = pathname === "/colaba" || pathname === "/colaba/";
+  const locationContact = locationContactForPath(pathname);
 
   useEffect(() => {
     const onScroll = () => {
@@ -40,10 +40,10 @@ export function Header() {
       <div className="bg-epsom-teal text-white text-xs sm:text-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2 py-2">
           <div className="flex flex-wrap items-center gap-4">
-            {isColaba ? (
-              <a href="tel:+917718810583" className="hover:text-white/80 transition inline-flex items-center gap-2">
+            {locationContact ? (
+              <a href={`tel:${locationContact.tel}`} className="hover:text-white/80 transition inline-flex items-center gap-2">
                 <i className="fa-solid fa-phone" aria-hidden="true" />
-                <span>+91 77188 10583</span>
+                <span>{locationContact.headerLabel}</span>
               </a>
             ) : (
               <>
@@ -70,7 +70,7 @@ export function Header() {
           </div>
           <div className="flex items-center gap-3">
             <a
-              href={whatsappChatUrl(isColaba ? "917718810583" : siteConfig.whatsapp.number)}
+              href={whatsappChatUrl(locationContact?.digits)}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white/80 transition inline-flex items-center gap-2"

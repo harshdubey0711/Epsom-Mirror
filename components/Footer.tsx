@@ -3,11 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { normalizeHref, seoNav, siteConfig } from "@/lib/site";
+import { locationContactForPath, normalizeHref, seoNav, siteConfig } from "@/lib/site";
 
 export function Footer() {
   const pathname = usePathname();
-  const isColaba = pathname === "/colaba" || pathname === "/colaba/";
+  const locationContact = locationContactForPath(pathname);
 
   return (
     <footer className="salt-texture bg-epsom-soft border-t border-epsom-crystal pt-16 pb-8">
@@ -29,9 +29,9 @@ export function Footer() {
               self-care.
             </p>
             <p className="text-epsom-muted text-sm mt-4">
-              {isColaba ? (
-                <a href="tel:+917718810583" className="hover:text-epsom-maroon">
-                  +91 7718810583
+              {locationContact ? (
+                <a href={`tel:${locationContact.tel}`} className="hover:text-epsom-maroon">
+                  {locationContact.footerLabel}
                 </a>
               ) : (
                 <>

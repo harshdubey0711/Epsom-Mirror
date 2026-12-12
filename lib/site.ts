@@ -13,6 +13,33 @@ export function whatsappChatUrl(number = siteConfig.whatsapp.number): string {
   )}`;
 }
 
+const LOCATION_PAGE_PHONES: Record<string, string> = {
+  santacruz: "919867670762",
+  andheri: "917400401306",
+  borivali: "919967780640",
+  colaba: "917718810583",
+  powai: "917718812653",
+};
+
+export function locationContactForPath(pathname: string): {
+  digits: string;
+  tel: string;
+  headerLabel: string;
+  footerLabel: string;
+} | null {
+  const slug = pathname.split("/").filter(Boolean)[0] ?? "";
+  const digits = LOCATION_PAGE_PHONES[slug];
+  if (!digits) return null;
+
+  const local = digits.slice(2);
+  return {
+    digits,
+    tel: `+${digits}`,
+    headerLabel: `+91 ${local.slice(0, 5)} ${local.slice(5)}`,
+    footerLabel: `+91 ${local}`,
+  };
+}
+
 export const SALON_CATEGORY: Category = {
   slug: "salon",
   name: "Salon",

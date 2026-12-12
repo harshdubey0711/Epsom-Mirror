@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Upload local videos to the public S3 media bucket.
+
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$ROOT"
 
+cd "$ROOT"
 AWS_PROFILE="${AWS_PROFILE:-epsom}"
 AWS_REGION="${AWS_REGION:-ap-south-1}"
 BUCKET="${ASSET_BUCKET:-epsom-wellness-media-279425763584}"
@@ -23,6 +24,5 @@ aws s3 sync "$ROOT/public" "s3://${BUCKET}" \
   --content-type "video/mp4" \
   --profile "$AWS_PROFILE" \
   --region "$AWS_REGION"
-
 echo
 echo "Base URL: https://${BUCKET}.s3.${AWS_REGION}.amazonaws.com"

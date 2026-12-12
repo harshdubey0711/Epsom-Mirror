@@ -54,10 +54,9 @@ export const locationPageContent: Record<string, LocationPageContent> = {
       imageMobile: "/assets/images/epsom-final-images/santacruz-banner-mobile.webp",
       imageAlt: "Epsom Wellness clinic in Santacruz West",
     },
-    // TODO: replace with the real Santacruz number (digits only after 91 in the WhatsApp link)
     contact: {
-      phone: "+919867670764",
-      whatsappUrl: "https://wa.me/919004056251",
+      phone: "+919867670762",
+      whatsappUrl: "https://wa.me/919867670762",
     },
     intro: {
       heading: "Welcome to Epsom Wellness in Santacruz West",
@@ -151,10 +150,9 @@ export const locationPageContent: Record<string, LocationPageContent> = {
       imageMobile: "/assets/images/epsom-final-images/andheri-banner-mobile.webp",
       imageAlt: "Epsom Wellness clinic in Andheri West",
     },
-    // TODO: replace with the real Andheri number
     contact: {
       phone: "+917400401306",
-      whatsappUrl: "https://wa.me/919004056251",
+      whatsappUrl: "https://wa.me/917400401306",
     },
     intro: {
       heading: "Welcome to Epsom Wellness Andheri West.",
@@ -246,10 +244,9 @@ export const locationPageContent: Record<string, LocationPageContent> = {
       imageMobile: "/assets/images/epsom-final-images/borivali-banner-mobile.webp",
       imageAlt: "Epsom Wellness clinic in Borivali West",
     },
-    // TODO: replace with the real Borivali number
     contact: {
-      phone: "+917400401306",
-      whatsappUrl: "https://wa.me/919004056251",
+      phone: "+919967780640",
+      whatsappUrl: "https://wa.me/919967780640",
     },
     intro: {
       heading: "Welcome to Epsom Wellness Borivali West.",
@@ -376,7 +373,7 @@ export const locationPageContent: Record<string, LocationPageContent> = {
     findUs: {
       heading: "How to Find Epsom Wellness Colaba",
       address:
-        "First Floor, Kamal Mansion, 4/27, Arthur Bunder Road, near Radio Club, Apollo Bandar, Colaba, Mumbai, Maharashtra 400005",
+        "2nd Floor, Kamal Mansion, 4/27, Arthur Bunder Road, near Radio Club, Apollo Bandar, Colaba, Mumbai, Maharashtra 400005",
       directions: [
         {
           title: "From Radio Club",
@@ -399,7 +396,7 @@ export const locationPageContent: Record<string, LocationPageContent> = {
         {
           question: "Where is Epsom Wellness located in Colaba?",
           answer:
-            "Epsom Wellness is located on the First Floor, Kamal Mansion, 4/27, Arthur Bunder Road, near Radio Club, Apollo Bandar, Colaba, Mumbai, Maharashtra 400005.",
+            "Epsom Wellness is located on the 2nd Floor, Kamal Mansion, 4/27, Arthur Bunder Road, near Radio Club, Apollo Bandar, Colaba, Mumbai, Maharashtra 400005.",
         },
         {
           question: "What wellness therapies are available at the Colaba center?",
@@ -440,10 +437,9 @@ export const locationPageContent: Record<string, LocationPageContent> = {
       imageMobile: "/assets/images/epsom-final-images/contact-banner-mobile.webp",
       imageAlt: "Epsom Wellness clinic in Powai, Mumbai",
     },
-    // TODO: replace with the real Powai number
     contact: {
-      phone: "",
-      whatsappUrl: "https://wa.me/919004056251",
+      phone: "+917718812653",
+      whatsappUrl: "https://wa.me/917718812653",
     },
     intro: {
       heading: "Welcome to Epsom Wellness Powai.",
